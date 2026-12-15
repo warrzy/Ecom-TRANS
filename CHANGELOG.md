@@ -2,6 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage sémantique à partir de la première mise en production.
 
+## LOOP 02.E — e-mails, PWA et fondations (LOOP 02 livrée)
+
+### Ajouté
+
+- E-mails transactionnels : modèles HTML TRANSPRO en français, mise en file avec nouvelles tentatives, journal sans contenu, anti-doublon, bac à sable ; bienvenue, activation, statut d'appartenance, alerte de droits sensibles.
+- `/super-admin/e-mails` : configuration SMTP (Hostinger par défaut) chiffrée en base, e-mail de test réel, journal ; MailerLite préparé.
+- PWA : service worker versionné, page hors ligne, mises à jour proposées, bandeau de connectivité, cache limité aux ressources publiques.
+- Adaptateurs matériels (ESC/POS 58/80 mm, tiroir-caisse, douchette) et simulateurs ; file d'opérations hors connexion cloisonnée par compagnie.
+- Documentation : 25 documents à jour, état par fonctionnalité (développé / testé / partiel / préparé / planifié).
+
 ## LOOP 02.D — API v1
 
 ### Ajouté

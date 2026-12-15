@@ -39,4 +39,6 @@
 | D-035 | 2026-12-16 | Contrat OpenAPI 3.1 écrit à la main, source unique ; JSON et types TypeScript générés par un script maison | `openapi-typescript` exige TypeScript 5 (projet en TypeScript 6) ; le générateur couvre le sous-ensemble utilisé et `api:check` garantit la synchronisation. |
 | D-036 | 2026-12-16 | Jetons API Sanctum par appareil, expiration 30 jours, 2FA par défi chiffré à usage unique | Caisses et téléphones partagés : révocation ciblée par appareil, aucune session web exposée. |
 | D-037 | 2026-12-16 | `EnsureActiveCompany` résout toujours la compagnie après l'authentification de la route | Les jetons API ne sont connus qu'au niveau de la route ; évite toute compagnie résiduelle d'une requête précédente. |
+| D-038 | 2026-12-16 | Service worker : cache uniquement des ressources publiques ; navigations et API toujours sur le réseau | Aucune donnée personnelle ou de compagnie ne doit rester sur un appareil partagé (guichet) ; le hors ligne métier passe par la file explicite (OFFLINE_STRATEGY.md). |
+| D-039 | 2026-12-16 | Configuration SMTP modifiable depuis /super-admin, chiffrée en base, prioritaire sur l'environnement | Changer de fournisseur ou de mot de passe sans redéploiement ; workers Horizon mis à jour avant chaque job. |
 
