@@ -21,7 +21,6 @@ const form = useForm({ identifier: '', website: '' });
                     v-model="form.identifier"
                     autocomplete="username"
                     autofocus
-                    class="h-11"
                     :aria-describedby="describedBy"
                     :aria-invalid="invalid || undefined"
                 />

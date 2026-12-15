@@ -127,3 +127,44 @@ test('accès non authentifié aux pages privées', async ({ page }) => {
     await expect(page.getByRole('textbox', { name: 'Mot de passe', exact: true })).toBeVisible();
     expect(PASSWORD).toBeTruthy();
 });
+
+test('inscription compagnie en trois étapes', async ({ page }) => {
+    await page.goto('/inscription/compagnie');
+    await expect(page.getByTestId('company-step-title')).toHaveText('Votre compagnie');
+
+    await page.getByTestId('company-step-next').click();
+    await expect(page.getByRole('alert').filter({ hasText: 'Ce champ est obligatoire.' }).first()).toBeVisible();
+
+    await page.getByLabel('Nom commercial').fill('Kanaga Voyages');
+    await page.getByLabel('Ville').fill('Mopti');
+    await page.getByLabel('Pays du siège').selectOption('ML');
+    await page.getByTestId('company-step-next').click();
+    await expect(page.getByTestId('company-step-title')).toHaveText('Le responsable du compte');
+    await expect(page.getByTestId('company-step-title')).toBeFocused();
+
+    await page.getByLabel('Prénom').fill('Seydou');
+    await page.getByRole('textbox', { name: 'Nom', exact: true }).fill('Coulibaly');
+    await page.getByLabel('E-mail professionnel').fill(`kanaga-${Date.now()}@e2e.test`);
+    await page.getByTestId('phone-country').selectOption('ML');
+    await page
+        .getByRole('textbox', { name: 'Téléphone' })
+        .fill(`65 ${String(Date.now()).slice(-6, -4)} ${String(Date.now()).slice(-4, -2)} ${String(Date.now()).slice(-2)}`);
+    await page.getByTestId('company-step-next').click();
+
+    await expect(page.getByTestId('company-summary')).toContainText('Kanaga Voyages · Mopti, Mali');
+    await page.getByRole('textbox', { name: 'Mot de passe', exact: true }).fill('Kanaga-Dogon-2026');
+    await page.getByLabel('Confirmation').fill('Kanaga-Dogon-2026');
+    await page.getByText("J'accepte les conditions").click();
+    await page.getByTestId('register-company-submit').click();
+
+    await expect(page).toHaveURL(/\/connexion$/);
+    await expect(page.getByTestId('auth-status')).toContainText('Votre demande est enregistrée');
+});
+
+test('un numéro international enregistré n’affiche pas l’indicatif en double', async ({ page }) => {
+    const { loginAs } = await import('./helpers');
+    await loginAs(page, 'voyageur@e2e.test');
+    await page.goto('/compte/profil');
+    await expect(page.getByTestId('phone-country')).toHaveValue('BF');
+    await expect(page.getByRole('textbox', { name: 'Téléphone' })).toHaveValue('70 00 00 10');
+});

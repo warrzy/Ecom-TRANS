@@ -66,7 +66,6 @@ function submit(): void {
                         :id="id"
                         v-model="form.first_name"
                         autocomplete="given-name"
-                        class="h-11"
                         :aria-describedby="describedBy"
                         :aria-invalid="invalid || undefined"
                     />
@@ -76,7 +75,6 @@ function submit(): void {
                         :id="id"
                         v-model="form.last_name"
                         autocomplete="family-name"
-                        class="h-11"
                         :aria-describedby="describedBy"
                         :aria-invalid="invalid || undefined"
                     />
@@ -107,7 +105,7 @@ function submit(): void {
                     />
                 </FormField>
                 <div class="sm:col-span-2">
-                    <Checkbox v-model="form.terms">J'accepte les conditions d'utilisation d'ECOM TRANS.</Checkbox>
+                    <Checkbox v-model="form.terms">J'accepte les conditions d'utilisation d'TRANSPRO.</Checkbox>
                     <p v-if="form.errors.terms" class="mt-1 text-xs font-medium text-destructive" role="alert">{{ form.errors.terms }}</p>
                 </div>
                 <Button type="submit" size="lg" class="sm:col-span-2" :disabled="form.processing" data-testid="invitation-submit">

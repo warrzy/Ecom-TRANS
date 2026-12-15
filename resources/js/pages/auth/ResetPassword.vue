@@ -25,7 +25,6 @@ function submit(): void {
                     v-model="form.email"
                     type="email"
                     autocomplete="email"
-                    class="h-11"
                     :aria-describedby="describedBy"
                     :aria-invalid="invalid || undefined"
                 />

@@ -17,7 +17,7 @@ const model = defineModel<string>({ default: '' });
         <select
             v-model="model"
             :aria-label="label"
-            class="h-9 w-full cursor-pointer appearance-none rounded-lg border border-input bg-card py-1 pr-8 pl-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40"
+            class="h-11 w-full cursor-pointer appearance-none rounded-lg border border-input bg-card py-1 pr-8 pl-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40 sm:h-10"
         >
             <option v-if="placeholder !== undefined" value="">{{ placeholder }}</option>
             <option v-for="option in options" :key="option.value" :value="option.value">{{ option.label }}</option>
