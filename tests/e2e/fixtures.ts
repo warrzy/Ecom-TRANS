@@ -3,7 +3,8 @@ import { test as base, expect } from '@playwright/test';
 /**
  * Chaque test échoue si la page émet une erreur console, une exception
  * non interceptée ou une requête réseau en échec (>= 400) vers l'application.
- * Un refus attendu se déclare par l'annotation { type: 'expected-status', description: '403' }.
+ * Un refus attendu se déclare par l'annotation { type: 'expected-status', description: '403' } ;
+ * une erreur console attendue (tests hors connexion) par { type: 'allow-console', description: 'extrait' }.
  */
 export const test = base.extend<{ guard: void }>({
     guard: [
@@ -18,7 +19,10 @@ export const test = base.extend<{ guard: void }>({
             });
             const problems: string[] = [];
             const expected = new Set(testInfo.annotations.filter((a) => a.type === 'expected-status').map((a) => Number(a.description)));
-            const expectedConsole = (text: string) => [...expected].some((code) => text.includes(`status of ${code}`));
+            const allowed = testInfo.annotations.filter((a) => a.type === 'allow-console').map((a) => a.description ?? '');
+            const expectedConsole = (text: string) =>
+                [...expected].some((code) => text.includes(`status of ${code}`)) ||
+                allowed.some((fragment) => fragment !== '' && text.includes(fragment));
             page.on('console', (msg) => {
                 if (msg.type() === 'error' && !expectedConsole(msg.text())) problems.push(`console: ${msg.text()}`);
             });

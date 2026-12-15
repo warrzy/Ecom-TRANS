@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ConnectivityStatus from '@/components/app/ConnectivityStatus.vue';
 import AppLogo from '@/components/app/AppLogo.vue';
 import NetworkMap from '@/components/app/NetworkMap.vue';
 import ThemeMenu from '@/components/app/ThemeMenu.vue';
@@ -16,6 +17,7 @@ const error = computed(() => page.props.flash.error);
 
 <template>
     <Head :title="title" />
+    <ConnectivityStatus class="fixed inset-x-0 top-0 z-50" />
     <div class="grid min-h-dvh lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <aside class="relative hidden flex-col justify-between overflow-hidden bg-night p-10 text-white lg:flex">
             <Link href="/"><AppLogo inverted /><span class="sr-only"> — accueil</span></Link>

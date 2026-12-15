@@ -46,6 +46,8 @@ final class ContentSecurityPolicy
             "img-src 'self' data: blob:",
             "font-src 'self' data:",
             "connect-src 'self'{$devHttp}{$devWs}",
+            "worker-src 'self'",
+            "manifest-src 'self'",
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",

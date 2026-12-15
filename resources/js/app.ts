@@ -5,6 +5,7 @@ import type { DefineComponent } from 'vue';
 import { createApp, h } from 'vue';
 import { Toaster } from 'vue-sonner';
 import 'vue-sonner/style.css';
+import { registerServiceWorker } from './lib/pwa';
 
 const appName = import.meta.env.VITE_APP_NAME || 'TRANSPRO';
 
@@ -22,5 +23,8 @@ void createInertiaApp({
             .use(plugin)
             .mount(el);
     },
-    progress: { color: '#059669', showSpinner: false },
+    progress: { color: '#047857', showSpinner: false },
 });
+
+// PWA : service worker uniquement sur un build de production (jamais avec le serveur Vite).
+registerServiceWorker(import.meta.env.PROD);
