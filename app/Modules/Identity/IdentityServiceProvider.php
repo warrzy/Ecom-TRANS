@@ -7,6 +7,7 @@ namespace App\Modules\Identity;
 use App\Modules\Core\Support\ModuleServiceProvider;
 use App\Modules\Identity\Console\ReviewCompanyApplicationsCommand;
 use App\Modules\Identity\Contracts\OtpChannel;
+use App\Modules\Identity\Models\ApiToken;
 use App\Modules\Identity\Otp\ArrayOtpChannel;
 use App\Modules\Identity\Otp\FileOtpChannel;
 use App\Modules\Identity\Otp\MailPreviewOtpChannel;
@@ -17,6 +18,7 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
+use Laravel\Sanctum\Sanctum;
 
 final class IdentityServiceProvider extends ModuleServiceProvider
 {
@@ -31,12 +33,17 @@ final class IdentityServiceProvider extends ModuleServiceProvider
     {
         parent::boot();
 
+        // Jetons API rattachés à un appareil (LOOP 02).
+        Sanctum::usePersonalAccessTokenModel(ApiToken::class);
+
         if ($this->app->runningInConsole()) {
             $this->commands([ReviewCompanyApplicationsCommand::class]);
         }
 
         // Protection contre les attaques automatisées (par IP), en plus des verrous par identifiant.
         RateLimiter::for('auth', fn (Request $r) => Limit::perMinute((int) config('identity.login.max_attempts_per_ip', 20))->by('auth|'.$r->ip()));
+        // API : par jeton (ou IP) — compatible terminaux de guichet à fort volume.
+        RateLimiter::for('api', fn (Request $r) => Limit::perMinute(120)->by($r->user()?->getAuthIdentifier() ?? $r->ip()));
         RateLimiter::for('registration', fn (Request $r) => Limit::perHour(10)->by('registration|'.$r->ip()));
         RateLimiter::for('password-reset', fn (Request $r) => [
             Limit::perMinute(3)->by('reset|'.$r->ip()),
