@@ -14,6 +14,8 @@ beforeEach(function () {
     $this->b = company('Kanaga Voyages');
     $this->user = member($this->a, CompanyRole::Cashier);
     member($this->b, CompanyRole::Owner, $this->user);
+    // Propriétaire d'une compagnie : double authentification obligatoire.
+    $this->user->forceFill(['two_factor_secret' => 'JBSWY3DPEHPK3PXP', 'two_factor_confirmed_at' => now()])->save();
 
     // Route métier de test : exige une compagnie active et une permission.
     Route::middleware(['web', 'auth', 'company', 'can:members.create'])->get('/_test/metier', fn () => response()->json([
