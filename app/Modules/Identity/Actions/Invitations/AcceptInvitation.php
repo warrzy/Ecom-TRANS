@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Identity\Actions\Invitations;
 
+use App\Modules\Audit\Support\AuditLogger;
 use App\Modules\Identity\Enums\AccountType;
 use App\Modules\Identity\Enums\SecurityEventType;
 use App\Modules\Identity\Enums\UserStatus;
@@ -20,7 +21,7 @@ use InvalidArgumentException;
  */
 final class AcceptInvitation
 {
-    public function __construct(private readonly SecurityLog $log) {}
+    public function __construct(private readonly SecurityLog $log, private readonly AuditLogger $audit) {}
 
     public function find(string $token): ?CompanyInvitation
     {
@@ -75,6 +76,7 @@ final class AcceptInvitation
             return $user->refresh();
         });
 
+        $this->audit->record('member.joined', $user, $invitation, ['role' => $invitation->role->value, 'invited_by' => $invitation->invited_by], $invitation->company_id);
         $this->log->record(SecurityEventType::InvitationAccepted, $user, ['invitation_id' => $invitation->id, 'company_id' => $invitation->company_id]);
 
         return $user;

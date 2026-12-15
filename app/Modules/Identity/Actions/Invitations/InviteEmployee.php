@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Modules\Identity\Actions\Invitations;
 
+use App\Modules\Audit\Support\AuditLogger;
+use App\Modules\Companies\Access\RoleMatrix;
 use App\Modules\Companies\Models\Company;
+use App\Modules\Companies\Support\AccessGuard;
 use App\Modules\Identity\Contracts\OtpChannel;
 use App\Modules\Identity\Enums\CompanyRole;
 use App\Modules\Identity\Enums\SecurityEventType;
 use App\Modules\Identity\Models\CompanyInvitation;
-use App\Modules\Identity\Models\CompanyMembership;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Notifications\CompanyInvitationNotification;
 use App\Modules\Identity\Support\SecurityLog;
@@ -19,12 +21,17 @@ use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 /**
- * Invitation d'un employé par e-mail ou téléphone. Seuls le propriétaire et
- * le directeur d'une compagnie peuvent inviter, et jamais au rôle propriétaire.
+ * Invitation d'un employé par e-mail ou téléphone : permission members.create,
+ * jamais au rôle propriétaire, jamais au-delà de ses propres droits.
  */
 final class InviteEmployee
 {
-    public function __construct(private readonly SecurityLog $log, private readonly OtpChannel $sms) {}
+    public function __construct(
+        private readonly SecurityLog $log,
+        private readonly OtpChannel $sms,
+        private readonly AccessGuard $guard,
+        private readonly AuditLogger $audit,
+    ) {}
 
     /**
      * @param  array{email?: string|null, phone?: string|null, first_name?: string|null, last_name?: string|null}  $contact
@@ -32,14 +39,18 @@ final class InviteEmployee
      */
     public function handle(Company $company, User $inviter, CompanyRole $role, array $contact): array
     {
-        $membership = CompanyMembership::query()->where('company_id', $company->id)->where('user_id', $inviter->id)->where('status', 'active')->first();
-
-        if ($membership === null || ! $membership->role->canInvite()) {
+        $permissions = $this->guard->permissionsOf($inviter, $company);
+        if (! $permissions->contains('members.create')) {
             throw new AuthorizationException("Vous n'êtes pas autorisé à inviter des employés dans cette compagnie.");
         }
 
         if (! in_array($role, CompanyRole::invitable(), true)) {
             throw new InvalidArgumentException('Ce rôle ne peut pas être attribué par invitation.');
+        }
+
+        // Pas de délégation au-delà de ses propres droits (le propriétaire délègue tout).
+        if (! $this->guard->isOwner($inviter, $company->id)) {
+            $this->guard->assertSubset(RoleMatrix::permissionsFor($role), $permissions);
         }
 
         if (empty($contact['email']) && empty($contact['phone'])) {
@@ -68,6 +79,7 @@ final class InviteEmployee
             $this->sms->send($invitation->phone, "{$company->name} vous invite sur TRANSPRO : {$url}");
         }
 
+        $this->audit->record('invitation.created', $inviter, $invitation, ['role' => $role->value, 'channel' => $invitation->email !== null ? 'email' : 'sms'], $company->id);
         $this->log->record(SecurityEventType::InvitationCreated, $inviter, ['invitation_id' => $invitation->id, 'role' => $role->value, 'company_id' => $company->id]);
 
         return ['invitation' => $invitation, 'token' => $token];

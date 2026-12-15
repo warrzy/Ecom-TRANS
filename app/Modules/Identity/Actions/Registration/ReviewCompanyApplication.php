@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Modules\Identity\Actions\Registration;
 
+use App\Modules\Audit\Support\AuditLogger;
 use App\Modules\Companies\Enums\CompanyStatus;
 use App\Modules\Companies\Models\Company;
 use App\Modules\Core\Enums\Country;
@@ -28,7 +29,7 @@ use InvalidArgumentException;
  */
 final class ReviewCompanyApplication
 {
-    public function __construct(private readonly SecurityLog $log) {}
+    public function __construct(private readonly SecurityLog $log, private readonly AuditLogger $audit) {}
 
     public function approve(CompanyApplication $application, ?User $reviewer = null): Company
     {
@@ -58,6 +59,7 @@ final class ReviewCompanyApplication
             $manager = $application->user;
             $manager->status = UserStatus::Active;
             $manager->account_type = AccountType::CompanyManager;
+            $manager->current_company_id = $company->id;
             $manager->save();
 
             $application->forceFill([
@@ -71,6 +73,7 @@ final class ReviewCompanyApplication
         });
 
         $this->log->record(SecurityEventType::CompanyApplicationReviewed, $application->user, ['decision' => 'approved', 'company_id' => $company->id]);
+        $this->audit->record('company.approved', $reviewer, $company, ['application_id' => $application->id], false);
         $application->user->notify(new CompanyApplicationReviewed($application));
 
         return $company;
@@ -94,6 +97,7 @@ final class ReviewCompanyApplication
         });
 
         $this->log->record(SecurityEventType::CompanyApplicationReviewed, $application->user, ['decision' => 'rejected']);
+        $this->audit->record('company.rejected', $reviewer, $application, ['application_id' => $application->id], false);
         $application->user->notify(new CompanyApplicationReviewed($application));
     }
 
