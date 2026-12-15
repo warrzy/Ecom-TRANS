@@ -8,7 +8,7 @@ import { computed } from 'vue';
 const props = withDefaults(defineProps<{ collapsed?: boolean }>(), { collapsed: false });
 const emit = defineEmits<{ navigate: [] }>();
 const page = usePage();
-const groups = computed(() => visibleNavigation(page.props.app.demo));
+const groups = computed(() => visibleNavigation(page.props.app.demo, !!page.props.auth.user));
 </script>
 
 <template>

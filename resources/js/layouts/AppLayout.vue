@@ -6,13 +6,16 @@ import ContextSelectors from '@/components/app/ContextSelectors.vue';
 import MobileNav from '@/components/app/MobileNav.vue';
 import NotificationCenter from '@/components/app/NotificationCenter.vue';
 import ThemeMenu from '@/components/app/ThemeMenu.vue';
+import UserMenu from '@/components/app/UserMenu.vue';
+import Alert from '@/components/ui/Alert.vue';
 import Button from '@/components/ui/Button.vue';
 import Kbd from '@/components/ui/Kbd.vue';
 import { useSidebar } from '@/composables/useSidebar';
 import type { DemoContext } from '@/types';
-import { Head, usePage } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import { FlaskConical, Menu, Search } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
+import { toast } from 'vue-sonner';
 
 const props = defineProps<{ title: string; breadcrumbs?: Crumb[] }>();
 
@@ -21,6 +24,17 @@ const { openMobile } = useSidebar();
 const searchOpen = ref(false);
 const demo = computed(() => (page.props as { demo?: DemoContext }).demo);
 const crumbs = computed<Crumb[]>(() => props.breadcrumbs ?? [{ title: props.title }]);
+const user = computed(() => page.props.auth.user);
+
+// Messages flash du serveur → toasts
+watch(
+    () => page.props.flash,
+    (flash) => {
+        if (flash.success) toast.success(flash.success);
+        if (flash.error) toast.error(flash.error);
+    },
+    { immediate: true, deep: true },
+);
 </script>
 
 <template>
@@ -67,8 +81,17 @@ const crumbs = computed<Crumb[]>(() => props.breadcrumbs ?? [{ title: props.titl
                     <Search aria-hidden="true" />
                 </Button>
 
-                <NotificationCenter />
+                <NotificationCenter v-if="demo" />
                 <ThemeMenu />
+                <UserMenu v-if="user" :user="user" />
+                <Link
+                    v-else
+                    href="/connexion"
+                    class="rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+                    data-testid="login-link"
+                >
+                    Se connecter
+                </Link>
             </header>
 
             <div v-if="demo" class="border-b bg-highlight/[0.07]" data-testid="demo-banner">
@@ -85,11 +108,12 @@ const crumbs = computed<Crumb[]>(() => props.breadcrumbs ?? [{ title: props.titl
             </div>
 
             <main id="contenu" class="flex-1 px-4 py-6 sm:px-6 lg:py-8">
+                <Alert v-if="page.props.flash.warning" tone="warning" class="mx-auto mb-6 max-w-5xl">{{ page.props.flash.warning }}</Alert>
                 <slot />
             </main>
 
             <footer class="border-t px-4 py-4 text-xs text-muted-foreground sm:px-6">
-                © {{ new Date().getFullYear() }} ECOM TOUCH — ECOM TRANS · Version de développement (LOOP 00)
+                © {{ new Date().getFullYear() }} ECOM TOUCH — ECOM TRANS · Version de développement (LOOP 01)
             </footer>
         </div>
     </div>

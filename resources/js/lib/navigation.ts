@@ -1,4 +1,4 @@
-import { House, LayoutDashboard, Map } from '@lucide/vue';
+import { House, LayoutDashboard, LayoutGrid, Map, MonitorSmartphone, ShieldCheck, UserRound } from '@lucide/vue';
 import type { Component } from 'vue';
 
 export interface NavItem {
@@ -7,6 +7,8 @@ export interface NavItem {
     icon: Component;
     /** Visible uniquement lorsque le mode démo est actif côté serveur. */
     demoOnly?: boolean;
+    /** Visible uniquement pour un utilisateur connecté. */
+    authOnly?: boolean;
     description: string;
 }
 
@@ -21,14 +23,35 @@ export interface NavGroup {
  */
 export const navigation: NavGroup[] = [
     {
-        label: 'Pilotage',
+        label: 'Mon espace',
+        items: [
+            { title: 'Vue d’ensemble', href: '/espace', icon: LayoutGrid, authOnly: true, description: 'État de votre compte' },
+            { title: 'Profil', href: '/compte/profil', icon: UserRound, authOnly: true, description: 'Informations et préférences' },
+            {
+                title: 'Sécurité',
+                href: '/compte/securite',
+                icon: ShieldCheck,
+                authOnly: true,
+                description: 'Mot de passe et double authentification',
+            },
+            {
+                title: 'Sessions',
+                href: '/compte/sessions',
+                icon: MonitorSmartphone,
+                authOnly: true,
+                description: 'Appareils connectés et historique',
+            },
+        ],
+    },
+    {
+        label: 'Démonstration',
         items: [
             {
-                title: 'Tableau de bord',
-                href: '/dashboard',
+                title: 'Tableau de bord démo',
+                href: '/demo',
                 icon: LayoutDashboard,
                 demoOnly: true,
-                description: 'Indicateurs du jour (démonstration)',
+                description: 'Indicateurs fictifs de démonstration',
             },
         ],
     },
@@ -41,9 +64,9 @@ export const navigation: NavGroup[] = [
     },
 ];
 
-export function visibleNavigation(demo: boolean): NavGroup[] {
+export function visibleNavigation(demo: boolean, authenticated = false): NavGroup[] {
     return navigation
-        .map((group) => ({ ...group, items: group.items.filter((item) => !item.demoOnly || demo) }))
+        .map((group) => ({ ...group, items: group.items.filter((item) => (!item.demoOnly || demo) && (!item.authOnly || authenticated)) }))
         .filter((group) => group.items.length > 0);
 }
 
