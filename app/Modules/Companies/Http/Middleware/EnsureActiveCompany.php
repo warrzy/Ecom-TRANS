@@ -12,8 +12,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Refus par défaut : toute route métier exige une compagnie active valide
- * (alias « company »). Résout la compagnie si le middleware global ne l'a
- * pas encore fait (routes API authentifiées par jeton).
+ * (alias « company »). La compagnie est (re)résolue ici, après
+ * l'authentification de la route : c'est indispensable pour les jetons API,
+ * dont l'utilisateur n'est connu qu'au niveau de la route.
  */
 final class EnsureActiveCompany
 {
@@ -26,7 +27,7 @@ final class EnsureActiveCompany
     {
         $user = $request->user();
 
-        if ($user instanceof User && $this->active->current() === null) {
+        if ($user instanceof User) {
             $header = $request->header(ResolveActiveCompany::HEADER);
             $this->active->resolve($user, $request->hasSession() ? $request->session() : null, is_string($header) && $header !== '' ? $header : null);
         }

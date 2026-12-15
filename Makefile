@@ -70,6 +70,7 @@ lint: ## Pint (test), ESLint, Prettier (vérification)
 	$(PHP) vendor/bin/pint --test
 	$(NPM) run lint
 	$(NPM) run format:check
+	$(NPM) run api:check
 
 format: ## Corrige le style (Pint, ESLint --fix, Prettier)
 	$(PHP) vendor/bin/pint

@@ -35,7 +35,7 @@ final class EnsureAccountIsActive
         }
 
         if ($request->expectsJson() && ! $request->header('X-Inertia')) {
-            return response()->json(['message' => 'Compte inactif.'], 403);
+            return response()->json(['message' => 'Compte inactif.', 'code' => 'account_inactive'], 403);
         }
 
         return $status === UserStatus::Suspended

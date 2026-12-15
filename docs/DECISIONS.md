@@ -36,4 +36,7 @@
 | D-032 | 2026-12-16 | Pas de régénération de l'identifiant de session au changement de compagnie | L'identité ne change pas ; la régénération déconnectait les requêtes en vol (navigation rapide, autres onglets). Constat fait en test E2E. |
 | D-033 | 2026-12-16 | 2FA obligatoire pour les fonctions de compagnie à privilèges (propriétaire, directeur général, administrateur, responsable financier) et tout rôle de plateforme | Le type de compte ne suffit plus : un collaborateur invité peut recevoir des droits d'administration. |
 | D-034 | 2026-12-16 | Un compte existant rejoint une autre compagnie par invitation adressée à son e-mail ou téléphone | Multi-compagnies sans doublon de compte ; l'invitation prouve le consentement de la compagnie, la connexion prouve l'identité. |
+| D-035 | 2026-12-16 | Contrat OpenAPI 3.1 écrit à la main, source unique ; JSON et types TypeScript générés par un script maison | `openapi-typescript` exige TypeScript 5 (projet en TypeScript 6) ; le générateur couvre le sous-ensemble utilisé et `api:check` garantit la synchronisation. |
+| D-036 | 2026-12-16 | Jetons API Sanctum par appareil, expiration 30 jours, 2FA par défi chiffré à usage unique | Caisses et téléphones partagés : révocation ciblée par appareil, aucune session web exposée. |
+| D-037 | 2026-12-16 | `EnsureActiveCompany` résout toujours la compagnie après l'authentification de la route | Les jetons API ne sont connus qu'au niveau de la route ; évite toute compagnie résiduelle d'une requête précédente. |
 
