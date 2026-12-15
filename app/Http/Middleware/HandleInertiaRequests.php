@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Modules\Companies\Support\AccessGuard;
+use App\Modules\Companies\Support\ActiveCompany;
+use App\Modules\Identity\Models\CompanyMembership;
 use App\Modules\Identity\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -42,6 +45,7 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => fn (): ?array => $this->user($request),
             ],
+            'tenancy' => fn (): ?array => $this->tenancy($request),
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
@@ -77,6 +81,48 @@ class HandleInertiaRequests extends Middleware
             'email_verified' => $user->email === null || $user->email_verified_at !== null,
             'phone_verified' => $user->phone === null || $user->phone_verified_at !== null,
             'two_factor_enabled' => $user->hasTwoFactorEnabled(),
+        ];
+    }
+
+    /**
+     * Compagnie active, compagnies accessibles et permissions effectives dans
+     * la compagnie active (la navigation en dépend ; le serveur reste l'autorité).
+     *
+     * @return array<string, mixed>|null
+     */
+    private function tenancy(Request $request): ?array
+    {
+        $user = $request->user();
+        if (! $user instanceof User) {
+            return null;
+        }
+
+        $active = app(ActiveCompany::class)->current();
+        $companies = CompanyMembership::query()->usable()->with('company')
+            ->where('user_id', $user->id)
+            ->orderByDesc('last_active_at')->orderBy('id')
+            ->get();
+
+        return [
+            'active' => $active === null ? null : [
+                'uuid' => $active->company->uuid,
+                'name' => $active->company->name,
+                'role' => $active->role->label(),
+                'support' => $active->isSupport(),
+                'expires_at' => $active->expires_at?->toIso8601String(),
+            ],
+            'companies' => $companies->map(fn (CompanyMembership $m): array => [
+                'uuid' => $m->company->uuid,
+                'name' => $m->company->name,
+                'role' => $m->role->label(),
+                'support' => $m->isSupport(),
+            ])->values()->all(),
+            'permissions' => $active === null ? [] : app(AccessGuard::class)->permissionsOf($user, $active->company_id)->values()->all(),
+            'platform' => $user->platformRole() === null ? null : [
+                'role' => $user->platformRole()->value,
+                'role_label' => $user->platformRole()->label(),
+                'permissions' => $user->platformRole()->permissions(),
+            ],
         ];
     }
 }

@@ -7,6 +7,7 @@ namespace App\Modules\Identity\Models;
 use App\Modules\Companies\Models\Company;
 use App\Modules\Identity\Database\Factories\UserFactory;
 use App\Modules\Identity\Enums\AccountType;
+use App\Modules\Identity\Enums\PlatformRole;
 use App\Modules\Identity\Enums\UserStatus;
 use App\Modules\Identity\Notifications\ResetPasswordNotification;
 use App\Modules\Identity\Notifications\VerifyEmailNotification;
@@ -15,6 +16,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -23,6 +25,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 /**
  * @property int $id
@@ -49,6 +52,8 @@ use Laravel\Sanctum\HasApiTokens;
  * @property int|null $two_factor_last_timestep
  * @property Carbon|null $last_login_at
  * @property string|null $remember_token
+ * @property int|null $current_company_id
+ * @property string|null $platform_role
  * @property-read string $full_name
  * @property-read string|null $avatar_url
  */
@@ -57,7 +62,10 @@ use Laravel\Sanctum\HasApiTokens;
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, HasRoles, Notifiable;
+
+    /** Rôles Spatie : garde web, attribués par compagnie (mode teams). */
+    protected string $guard_name = 'web';
 
     public const DEFAULT_PREFERENCES = [
         'notifications' => ['email' => true, 'sms' => true, 'whatsapp' => false, 'marketing' => false],
@@ -180,8 +188,28 @@ class User extends Authenticatable implements MustVerifyEmail
     public function companies(): BelongsToMany
     {
         return $this->belongsToMany(Company::class, 'company_memberships')
-            ->withPivot(['role', 'status', 'joined_at'])
+            ->withPivot(['role', 'status', 'kind', 'joined_at', 'expires_at'])
             ->withTimestamps();
+    }
+
+    /**
+     * @return BelongsTo<Company, $this>
+     */
+    public function currentCompany(): BelongsTo
+    {
+        return $this->belongsTo(Company::class, 'current_company_id');
+    }
+
+    public function platformRole(): ?PlatformRole
+    {
+        $value = $this->getAttributes()['platform_role'] ?? null;
+
+        return is_string($value) ? PlatformRole::tryFrom($value) : null;
+    }
+
+    public function hasPlatformPermission(string $permission): bool
+    {
+        return in_array($permission, $this->platformRole()?->permissions() ?? [], true);
     }
 
     /**

@@ -2,7 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Modules\Companies\Enums\CompanyStatus;
+use App\Modules\Companies\Models\Company;
 use App\Modules\Identity\Contracts\OtpChannel;
+use App\Modules\Identity\Enums\AccountType;
+use App\Modules\Identity\Enums\CompanyRole;
+use App\Modules\Identity\Models\CompanyMembership;
 use App\Modules\Identity\Models\User;
 use App\Modules\Identity\Otp\ArrayOtpChannel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -61,4 +66,25 @@ function sessionError(string $key): ?string
 function sameBrowser(TestCase $test): TestCase
 {
     return $test->withCookie((string) config('session.cookie'), session()->getId());
+}
+
+/*
+| Aides des tests multi-compagnies (LOOP 02).
+*/
+function company(string $name = 'Sahel Express', CompanyStatus $status = CompanyStatus::Active): Company
+{
+    return Company::factory()->create(['name' => $name, 'status' => $status]);
+}
+
+function member(Company $company, CompanyRole $role, ?User $user = null, array $attributes = []): User
+{
+    $user ??= identityUser(['account_type' => AccountType::Employee]);
+    CompanyMembership::query()->create(['company_id' => $company->id, 'user_id' => $user->id, 'role' => $role, 'status' => 'active', 'joined_at' => now()] + $attributes);
+
+    return $user;
+}
+
+function membership(Company $company, User $user): CompanyMembership
+{
+    return CompanyMembership::query()->where('company_id', $company->id)->where('user_id', $user->id)->firstOrFail();
 }

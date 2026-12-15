@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Modules\Companies\Http\Middleware\EnsureActiveCompany;
+use App\Modules\Companies\Http\Middleware\ResolveActiveCompany;
 use App\Modules\Core\Http\Middleware\ContentSecurityPolicy;
 use App\Modules\Core\Http\Middleware\SecurityHeaders;
 use App\Modules\Identity\Http\Middleware\EnsureAccountIsActive;
@@ -27,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
             ContentSecurityPolicy::class,
             TrackUserSession::class,
             EnsureAccountIsActive::class,
+            ResolveActiveCompany::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);
@@ -35,6 +38,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'two-factor.enrolled' => RequireTwoFactorEnrollment::class,
             'account.type' => EnsureAccountType::class,
             'account.active' => EnsureAccountIsActive::class,
+            'company' => EnsureActiveCompany::class,
         ]);
 
         $middleware->redirectGuestsTo(fn () => route('login'));

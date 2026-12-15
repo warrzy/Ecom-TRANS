@@ -15,8 +15,16 @@ Domaines à autoriser pour un environnement complet : `packagist.org`, `repo.pac
 
 | ID     | Gravité     | Description                                                                                                                                                                | Contournement / action                              |
 | ------ | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| KI-007 | En attente  | La fusion de la PR #1 (LOOP 00) dans `main` a été bloquée par le mode automatique de l'environnement Claude. La branche LOOP 01 est basée sur la branche LOOP 00 à jour.   | Fusion à valider par le propriétaire du dépôt.      |
+| KI-007 | Résolu      | Fusion de la PR #1 bloquée lors de la LOOP 01.                                                                                                                             | PR #1 et #2 fusionnées le 15/12/2026 (LOOP 02).     |
 | KI-008 | Fonctionnel | Aucun fournisseur SMS/WhatsApp branché : en production, vérification du téléphone, réinitialisation par SMS et invitations par SMS sont indisponibles (message explicite). | Brancher un fournisseur via `OtpChannel` (LOOP 20). |
 | KI-009 | Fonctionnel | Validation des compagnies uniquement en ligne de commande (`identity:company-applications`).                                                                               | Interface en LOOP 03.                               |
 | KI-010 | Fonctionnel | Pas encore d'écran pour inviter ou révoquer des employés (actions `InviteEmployee` / `RevokeInvitation` disponibles et testées).                                           | Interface dans l'espace compagnie (LOOP 02/04).     |
 | KI-011 | Mineur      | Langue « English » proposée dans le profil mais interface uniquement en français.                                                                                          | Libellé « bientôt » ; traductions ultérieures.      |
+
+## LOOP 02
+
+| ID | Gravité | Description | Contournement / action |
+| --- | --- | --- | --- |
+| KI-012 | Fonctionnel | Délégation bornée (D-029) : un responsable RH n'invite que vers des fonctions dont il possède toutes les permissions (en pratique aucune fonction opérationnelle). | Invitations par le propriétaire, le directeur général ou l'administrateur compagnie ; ou rôle personnalisé dédié. |
+| KI-013 | Mineur | `composer.json` : la description mentionne encore « ECOM TRANS » (modification évitée pour ne pas réécrire `composer.lock` hors Packagist). | À corriger au prochain `composer update` sur une machine avec Packagist. |
+| KI-014 | Préparé | Permissions des modules non développés (billets, colis, caisse…) présentes dans le catalogue mais sans écran. | Activées module par module (LOOP 04 et suivantes). |

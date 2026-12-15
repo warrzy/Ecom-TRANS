@@ -11,9 +11,25 @@ export interface AppShared {
     demo: boolean;
 }
 
+export interface TenancyCompany {
+    uuid: string;
+    name: string;
+    role: string;
+    support: boolean;
+}
+
+export interface TenancyShared {
+    active: (TenancyCompany & { expires_at: string | null }) | null;
+    companies: TenancyCompany[];
+    /** Permissions effectives dans la compagnie active (« ressource.action »). */
+    permissions: string[];
+    platform: { role: string; role_label: string; permissions: string[] } | null;
+}
+
 export interface SharedProps extends InertiaPageProps {
     app: AppShared;
     auth: { user: AuthUser | null };
+    tenancy: TenancyShared | null;
     flash: { success: string | null; error: string | null; status: string | null; warning: string | null };
 }
 

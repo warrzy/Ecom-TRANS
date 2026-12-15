@@ -52,6 +52,12 @@ class E2eSeeder extends Seeder
         $company = Company::query()->where('slug', 'sahel-express')->firstOrFail();
         CompanyMembership::query()->create(['company_id' => $company->id, 'user_id' => $owner->id, 'role' => CompanyRole::Owner, 'status' => 'active', 'joined_at' => now()]);
 
+        // Collaborateur de deux compagnies avec des rôles différents (LOOP 02).
+        $multi = $make('multi', ['phone' => '+22670000019', 'account_type' => AccountType::Employee]);
+        $second = Company::query()->where('slug', '!=', 'sahel-express')->orderBy('id')->firstOrFail();
+        CompanyMembership::query()->create(['company_id' => $company->id, 'user_id' => $multi->id, 'role' => CompanyRole::Cashier, 'status' => 'active', 'joined_at' => now()]);
+        CompanyMembership::query()->create(['company_id' => $second->id, 'user_id' => $multi->id, 'role' => CompanyRole::AgencyManager, 'status' => 'active', 'joined_at' => now()]);
+
         foreach (['valide' => now()->addDays(7), 'expiree' => now()->subDay()] as $name => $expires) {
             CompanyInvitation::query()->create([
                 'company_id' => $company->id, 'email' => "invite-{$name}@e2e.test", 'role' => CompanyRole::Cashier,
