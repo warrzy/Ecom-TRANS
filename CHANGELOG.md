@@ -2,6 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage sémantique à partir de la première mise en production.
 
+## LOOP 02.D — API v1
+
+### Ajouté
+
+- Authentification API par jeton Sanctum par appareil (expiration, remplacement par appareil, double authentification par défi), déconnexion, inscription voyageur, mot de passe oublié.
+- Compte : profil, appareils (liste, révocation), sessions web.
+- Compagnies (liste, activation, compagnie active par en-tête `X-Company`), collaborateurs (recherche, filtres, tri, pagination), invitations, rôles et catalogue des permissions.
+- Format JSON standard et codes d'erreur stables ; CORS pour Capacitor.
+- Contrat OpenAPI 3.1 (`docs/api/openapi.yaml`), tests de contrat (routes et schémas), client TypeScript généré.
+
 ## LOOP 02.C — collaborateurs et espaces
 
 ### Ajouté
