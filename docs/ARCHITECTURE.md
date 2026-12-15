@@ -1,0 +1,63 @@
+# Architecture
+
+## Vue d'ensemble
+
+Monolithe modulaire multi-tenant : un seul déploiement Laravel, découpé en modules métier sous `app/Modules`, avec un frontend Vue 3 rendu via Inertia (pas d'API séparée pour l'interface) et une API REST versionnée (`/api/v1`) pour les intégrations et applications mobiles.
+
+```
+Navigateur ──Inertia──▶ Laravel (web) ──▶ Modules ──▶ PostgreSQL
+Partenaires ─REST /api/v1─▶ Laravel (api)        └──▶ Redis (cache, sessions, files, verrous)
+                                Horizon (jobs) ◀──┘   Scheduler (tâches planifiées)
+```
+
+## Modules (`app/Modules`)
+
+33 dossiers : Core, Identity, Tenancy, Subscriptions, Companies, Agencies, Stations, Fleet, Drivers, HumanResources, Routes, Scheduling, Trips, SeatMaps, Reservations, Ticketing, Boarding, Payments, CashManagement, Accounting, Parcels, Luggage, Maintenance, Fuel, Tracking, Customers, Loyalty, Marketing, Notifications, Marketplace, Reporting, Audit, Integrations.
+
+Chaque dossier contient un `README.md` (périmètre, loop). **Actifs en LOOP 00** : Core, Tenancy, Companies, Reporting. Les autres sont planifiés, sans code.
+
+### Découverte
+
+`bootstrap/providers.php` enregistre `Core\CoreServiceProvider`, qui interroge `Core\Support\ModuleRegistry` et enregistre chaque `<Module>ServiceProvider` trouvé. La classe de base `Core\Support\ModuleServiceProvider` charge par convention :
+
+- `Routes/web.php` (groupe `web`)
+- `Routes/api.php` (groupe `api`, préfixe `/api/v1`, noms `api.v1.*`)
+- `Database/Migrations`
+
+### Structure type d'un module
+
+```
+app/Modules/Ticketing/
+  TicketingServiceProvider.php
+  Actions/            logique métier (une classe = un cas d'usage, transactions)
+  Models/             Eloquent (BelongsToTenant si tenant-owned)
+  Enums/
+  Events/ Listeners/  événements métier
+  Http/Controllers/   finaux, invocables, légers
+  Http/Requests/      validation serveur
+  Policies/           autorisation
+  Database/Migrations/ Database/Factories/
+  Routes/web.php Routes/api.php
+  README.md
+```
+
+## Multi-tenant (socle LOOP 00, complété en LOOP 02)
+
+- Tenant = `Companies\Models\Company` (table `companies`).
+- `Tenancy\Support\TenantContext` (binding _scoped_ : réinitialisé à chaque requête/job) : `set()`, `runAs()`, `runAsLandlord()`, `key()` (cache), `storagePath()` (fichiers).
+- `Tenancy\Concerns\BelongsToTenant` : scope global `TenantScope` sur `company_id`, remplissage automatique à la création, refus de création pour un autre tenant ou sans tenant, refus du transfert de tenant.
+- **Sécurisé par défaut** : sans tenant actif (et hors mode landlord), toute requête sur un modèle tenant ne renvoie aucune ligne.
+- À compléter en LOOP 02 : résolution du tenant par middleware, jobs (sérialisation du tenant), notifications, exports, Spatie Permission en mode _teams_.
+
+## Frontend (`resources/js`)
+
+- `app.ts` : Inertia v3, pages chargées à la demande depuis `pages/**`.
+- `layouts/AppLayout.vue` : sidebar rétractable, navigation mobile, barre supérieure, fil d'Ariane, recherche ⌘K, notifications, thème, bandeau et sélecteurs du mode démo.
+- `components/ui` : primitives façon shadcn-vue (Button, Card, Badge, Input, NativeSelect, Skeleton, EmptyState, ConfirmDialog, Kbd) sur reka-ui.
+- `components/charts` : graphiques SVG maison (AreaChart, BarList, RadialGauge), sans dépendance.
+- `lib/` : `format.ts` (FCFA, dates fr), `chart.ts`, `navigation.ts`, `departures.ts`.
+- Pinia non installé (pas d'état global complexe à ce stade ; composables partagés suffisants).
+
+## Données de démonstration
+
+`Reporting\Demo\DemoDataset` génère des données déterministes (même compagnie + agence + jour ⇒ mêmes chiffres) ; KPI, graphiques et tableaux dérivent des mêmes départs. Route `/dashboard` protégée par `EnsureDemoModeEnabled` (404 si désactivé ; toujours désactivé en production). Remplacé par des données réelles en LOOP 25.
