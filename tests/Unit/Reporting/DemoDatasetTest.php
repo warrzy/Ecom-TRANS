@@ -65,3 +65,12 @@ it('only uses the demonstration cities', function () {
         expect($d['origin'])->toBeIn($cities)->and($d['destination'])->toBeIn($cities);
     }
 });
+
+it('keeps upcoming departures in the evening by rolling over to tomorrow', function () {
+    $evening = CarbonImmutable::parse('2026-12-15 23:30', 'Africa/Ouagadougou');
+    $upcoming = (new DemoDataset('sahel-express', null, $evening))->upcoming();
+
+    expect($upcoming)->not->toBeEmpty()
+        ->and($upcoming[0]['time'])->toStartWith('Demain ')
+        ->and(CarbonImmutable::parse($upcoming[0]['departs_at'])->greaterThan($evening))->toBeTrue();
+});
