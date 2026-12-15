@@ -122,7 +122,7 @@ const checks = computed(() => [
                             "
                         />
                         <p class="mt-4 text-xs text-muted-foreground">
-                            Les espaces de gestion des compagnies arrivent avec les prochaines étapes (LOOP 02 à 04).
+                            Les outils de gestion de compagnie s'ouvrent progressivement selon votre rôle.
                         </p>
                     </CardContent>
                 </Card>

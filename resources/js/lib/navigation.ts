@@ -58,7 +58,7 @@ export const navigation: NavGroup[] = [
     {
         label: 'Plateforme',
         items: [
-            { title: 'Accueil', href: '/', icon: House, description: 'Présentation d’ECOM TRANS' },
+            { title: 'Accueil', href: '/', icon: House, description: 'Présentation d’TRANSPRO' },
             { title: 'Feuille de route', href: '/feuille-de-route', icon: Map, description: 'Avancement des 30 loops' },
         ],
     },
