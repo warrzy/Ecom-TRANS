@@ -2,6 +2,23 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage sémantique à partir de la première mise en production.
 
+## LOOP 02.B — multi-tenant, rôles et permissions
+
+### Ajouté
+
+- Rôles Spatie par compagnie (mode « teams », `company_id`) : 21 rôles système, rôles personnalisés, catalogue de permissions `ressource.action` et matrice générée (`docs/PERMISSIONS_MATRIX.md`).
+- Compagnie active : résolution session / dernière compagnie / en-tête `X-Company`, changement journalisé, sélecteur dans l'en-tête, page « Mes compagnies ».
+- Refus par défaut des routes métier sans compagnie valide (middleware `company`).
+- Cycle de vie des appartenances (suspension, réactivation, révocation) et garde-fous : pas d'auto-attribution, délégation bornée, rôle propriétaire réservé, dernier propriétaire protégé.
+- Rôles de plateforme ECOM TOUCH sans accès aux données des compagnies ; accès support temporaire (72 h max), motivé, en lecture seule et journalisé.
+- Journal d'audit append-only, assaini et isolé par compagnie (module Audit).
+- Isolation des files d'attente : la compagnie voyage avec chaque job.
+- Commandes `access:sync`, `access:matrix`, `access:expire-support` (planifiée toutes les heures).
+
+### Corrigé
+
+- Tableau « Prochains départs » du dashboard démo vide en soirée (fenêtre glissante de 24 h).
+
 ## LOOP 02.A — rebranding TRANSPRO et corrections UI
 
 ### Modifié
