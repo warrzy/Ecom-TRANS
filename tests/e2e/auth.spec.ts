@@ -110,7 +110,7 @@ test.describe('invitations', () => {
         await page.getByText("J'accepte les conditions").click();
         await page.getByTestId('invitation-submit').click();
         await expect(page).toHaveURL(/\/espace$/);
-        await expect(page.getByText('Sahel Express', { exact: true })).toBeVisible();
+        await expect(page.locator('#contenu').getByText('Sahel Express', { exact: true })).toBeVisible();
     });
 
     test('invitation expirée', async ({ page }) => {

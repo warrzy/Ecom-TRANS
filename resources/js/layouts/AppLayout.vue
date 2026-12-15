@@ -3,6 +3,7 @@ import AppSidebar from '@/components/app/AppSidebar.vue';
 import Breadcrumbs, { type Crumb } from '@/components/app/Breadcrumbs.vue';
 import CommandPalette from '@/components/app/CommandPalette.vue';
 import ContextSelectors from '@/components/app/ContextSelectors.vue';
+import CompanySwitcher from '@/components/app/CompanySwitcher.vue';
 import MobileNav from '@/components/app/MobileNav.vue';
 import MobileTabBar from '@/components/app/MobileTabBar.vue';
 import NotificationCenter from '@/components/app/NotificationCenter.vue';
@@ -82,6 +83,7 @@ watch(
                     <Search aria-hidden="true" />
                 </Button>
 
+                <CompanySwitcher />
                 <NotificationCenter v-if="demo" />
                 <ThemeMenu />
                 <UserMenu v-if="user" :user="user" />
