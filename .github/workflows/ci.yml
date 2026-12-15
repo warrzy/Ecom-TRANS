@@ -1,0 +1,205 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend (Pint, Larastan, Pest)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: ecomtrans_testing
+          POSTGRES_USER: ecomtrans
+          POSTGRES_PASSWORD: secret
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U ecomtrans" --health-interval 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-retries 10
+    env:
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: ecomtrans
+      DB_PASSWORD: secret
+      REDIS_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_pgsql, pgsql, redis, intl, zip, pcntl
+          coverage: none
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer/files
+          key: composer-${{ hashFiles('composer.lock') }}
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: vendor/bin/pint --test
+      - run: php -d memory_limit=1G vendor/bin/phpstan analyse --no-progress
+      - run: vendor/bin/pest
+
+  frontend:
+    name: Frontend (ESLint, Prettier, vue-tsc, Vitest, build)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+
+  e2e:
+    name: E2E (Playwright)
+    runs-on: ubuntu-24.04
+    needs: [backend, frontend]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: ecomtrans
+          POSTGRES_USER: ecomtrans
+          POSTGRES_PASSWORD: secret
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U ecomtrans" --health-interval 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_pgsql, pgsql, redis, intl, zip, pcntl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: npm ci --no-audit --no-fund
+      - name: Configure application
+        run: |
+          cp .env.example .env
+          sed -i 's/^DB_PASSWORD=$/DB_PASSWORD=secret/' .env
+          php artisan key:generate
+          php artisan migrate --force
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:only
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
+  docker:
+    name: Docker Compose (build, démarrage, santé)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      APP_PORT: '8080'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Préparer un .env de test (aucun secret réel)
+        run: |
+          cp .env.example .env
+          sed -i "s|^APP_KEY=.*|APP_KEY=base64:$(openssl rand -base64 32)|" .env
+          sed -i "s|^DB_PASSWORD=.*|DB_PASSWORD=ci-test-only|" .env
+          echo "APP_UID=$(id -u)" >> "$GITHUB_ENV"
+          echo "APP_GID=$(id -g)" >> "$GITHUB_ENV"
+
+      - name: Valider la configuration Compose
+        run: docker compose config --quiet
+
+      - name: Construire les images (dev + production)
+        run: |
+          docker compose build app
+          docker build -f docker/php/Dockerfile --target production -t ecomtrans-app:prod-ci .
+
+      - name: Démarrer PostgreSQL, Redis et Mailpit
+        run: docker compose up -d --wait pgsql redis mailpit
+
+      - name: Installer les dépendances PHP dans le conteneur
+        run: docker compose run --rm --no-deps app composer install --no-interaction --no-progress --prefer-dist
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Compiler les assets
+        run: npm ci --no-audit --no-fund && npm run build:only
+
+      - name: Migrations (base applicative et base de test)
+        run: |
+          docker compose run --rm app php artisan migrate --force --seed
+          docker compose run --rm -e DB_DATABASE=ecomtrans_testing app php artisan migrate --force
+
+      - name: Démarrer l'application complète
+        run: docker compose up -d
+
+      - name: Attendre Nginx
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS "http://localhost:${APP_PORT}/up" >/dev/null && exit 0
+            sleep 2
+          done
+          echo "Nginx/Laravel ne répond pas" && exit 1
+
+      - name: Vérifier les services
+        run: |
+          set -e
+          docker compose ps
+          docker compose exec -T pgsql pg_isready -U ecomtrans
+          docker compose exec -T redis redis-cli ping | grep -q PONG
+          health=$(curl -fsS "http://localhost:${APP_PORT}/api/v1/health")
+          echo "$health"
+          echo "$health" | jq -e '.status == "ok" and .checks.database and .checks.redis'
+          curl -fsS "http://localhost:${APP_PORT}/" | grep -q "ECOM TRANS"
+          curl -fsSI "http://localhost:${APP_PORT}/" | grep -qi "x-content-type-options: nosniff"
+          curl -fsS "http://localhost:8025/api/v1/info" >/dev/null
+          test "$(docker compose exec -T pgsql psql -U ecomtrans -d ecomtrans -tAc 'select count(*) from companies')" = "2"
+          test "$(docker compose exec -T pgsql psql -U ecomtrans -d ecomtrans_testing -tAc "select count(*) from migrations")" -gt 0
+
+      - name: Vérifier Horizon (workers) et le Scheduler
+        run: |
+          set -e
+          for i in $(seq 1 15); do
+            docker compose exec -T horizon php artisan horizon:status | tee /tmp/h.txt
+            grep -qi "running" /tmp/h.txt && break
+            sleep 2
+          done
+          grep -qi "running" /tmp/h.txt
+          test "$(docker compose ps --status running --services | grep -c -E '^(horizon|scheduler|app|nginx)$')" = "4"
+          docker compose exec -T scheduler php artisan schedule:list
+
+      - name: Journaux en cas d'échec
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color --tail=200
+          tail -n 100 storage/logs/laravel.log || true
+
+      - name: Arrêt propre
+        if: always()
+        run: docker compose down -v --remove-orphans

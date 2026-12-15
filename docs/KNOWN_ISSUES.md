@@ -1,0 +1,12 @@
+# Problèmes connus et blocages
+
+| ID     | Gravité             | Description                                                                              | Contournement / action                                                                                                                             |
+| ------ | ------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| KI-001 | Externe             | Environnement Claude : `packagist.org`, `repo.packagist.org` bloqués (HTTP 403 proxy).   | `tools/composer-mirror/make-mirror.sh`. Domaines à autoriser pour un fonctionnement standard.                                                      |
+| KI-002 | Externe (contourné) | Démon Docker absent et Docker Hub bloqué dans l'environnement Claude.                    | Validation réelle par le job CI `docker` (build, démarrage, santé).                                                                                |
+| KI-003 | Externe             | `cdn.playwright.dev` bloqué.                                                             | Navigateurs préinstallés `/opt/pw-browsers` ; `@playwright/test` épinglé en 1.63.0.                                                                |
+| KI-004 | Mineur              | `composer.lock` : champ `shasum` vide (paquets résolus via miroir GitHub).               | Sans impact (Packagist publie aussi des `shasum` vides pour les zipballs GitHub). Un `composer update` sur une machine avec Packagist le régénère. |
+| KI-005 | Résolu              | Workflow CI non exécuté avant publication.                                               | Tous les jobs verts : https://github.com/warrzy/Ecom-TRANS/actions/runs/49515324120                                                                |
+| KI-006 | Mineur              | Centre de notifications alimenté par des notifications de démonstration côté navigateur. | Branchement réel en LOOP 20.                                                                                                                       |
+
+Domaines à autoriser pour un environnement complet : `packagist.org`, `repo.packagist.org`, `registry-1.docker.io` (+ `auth.docker.io`, `production.cloudflare.docker.com`), `cdn.playwright.dev`.
