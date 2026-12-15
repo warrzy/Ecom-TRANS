@@ -18,7 +18,7 @@ Domaines à autoriser pour un environnement complet : `packagist.org`, `repo.pac
 | KI-007 | Résolu      | Fusion de la PR #1 bloquée lors de la LOOP 01.                                                                                                                             | PR #1 et #2 fusionnées le 15/12/2026 (LOOP 02).     |
 | KI-008 | Fonctionnel | Aucun fournisseur SMS/WhatsApp branché : en production, vérification du téléphone, réinitialisation par SMS et invitations par SMS sont indisponibles (message explicite). | Brancher un fournisseur via `OtpChannel` (LOOP 20). |
 | KI-009 | Fonctionnel | Validation des compagnies uniquement en ligne de commande (`identity:company-applications`).                                                                               | Interface en LOOP 03.                               |
-| KI-010 | Fonctionnel | Pas encore d'écran pour inviter ou révoquer des employés (actions `InviteEmployee` / `RevokeInvitation` disponibles et testées).                                           | Interface dans l'espace compagnie (LOOP 02/04).     |
+| KI-010 | Résolu | Écrans d’invitation et de révocation livrés en LOOP 02.C (`/app/invitations`). | — |
 | KI-011 | Mineur      | Langue « English » proposée dans le profil mais interface uniquement en français.                                                                                          | Libellé « bientôt » ; traductions ultérieures.      |
 
 ## LOOP 02
@@ -27,4 +27,5 @@ Domaines à autoriser pour un environnement complet : `packagist.org`, `repo.pac
 | --- | --- | --- | --- |
 | KI-012 | Fonctionnel | Délégation bornée (D-029) : un responsable RH n'invite que vers des fonctions dont il possède toutes les permissions (en pratique aucune fonction opérationnelle). | Invitations par le propriétaire, le directeur général ou l'administrateur compagnie ; ou rôle personnalisé dédié. |
 | KI-013 | Mineur | `composer.json` : la description mentionne encore « ECOM TRANS » (modification évitée pour ne pas réécrire `composer.lock` hors Packagist). | À corriger au prochain `composer update` sur une machine avec Packagist. |
+| KI-015 | Fonctionnel | `/super-admin` : consultation uniquement (validation des compagnies, suspension, abonnements, SMTP en LOOP 03). | Commande `identity:company-applications`. |
 | KI-014 | Préparé | Permissions des modules non développés (billets, colis, caisse…) présentes dans le catalogue mais sans écran. | Activées module par module (LOOP 04 et suivantes). |

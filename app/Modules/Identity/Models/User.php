@@ -138,7 +138,14 @@ class User extends Authenticatable implements MustVerifyEmail
         /** @var list<string> $required */
         $required = config('identity.two_factor.required_for', []);
 
-        return in_array($this->account_type->value, $required, true);
+        if (in_array($this->account_type->value, $required, true) || $this->platformRole() !== null) {
+            return true;
+        }
+
+        /** @var list<string> $roles */
+        $roles = config('identity.two_factor.required_for_roles', []);
+
+        return $roles !== [] && $this->memberships()->where('status', 'active')->whereIn('role', $roles)->exists();
     }
 
     /**

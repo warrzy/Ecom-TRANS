@@ -43,7 +43,7 @@ final class AcceptInvitation
             ->exists();
 
         if ($exists) {
-            throw new InvalidArgumentException('Un compte existe déjà pour ce contact. Connectez-vous puis contactez votre compagnie.');
+            throw new InvalidArgumentException('Un compte existe déjà pour ce contact. Connectez-vous, puis rouvrez ce lien pour rejoindre la compagnie.');
         }
 
         $user = DB::transaction(function () use ($invitation, $data): User {

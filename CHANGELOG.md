@@ -2,6 +2,23 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage sémantique à partir de la première mise en production.
 
+## LOOP 02.C — collaborateurs et espaces
+
+### Ajouté
+
+- Espace compagnie `/app` : tableau de bord réel, collaborateurs (recherche, filtres rôle/statut, tableau desktop et cartes mobile, pagination serveur), fiche collaborateur (rôles, permissions effectives, historique), suspension/réactivation/révocation avec motif.
+- Invitations : envoi, relance (nouveau lien), annulation ; un compte existant rejoint une compagnie supplémentaire par invitation.
+- Rôles et permissions : matrice consultable, éditeur de rôles personnalisés (délégation bornée visible).
+- Journal d'audit de la compagnie et gestion des accès support.
+- Socle `/super-admin` (indicateurs, compagnies, demandes, journal de plateforme), sans accès aux données métier.
+- Navigation dynamique selon les permissions effectives ; barre d'onglets mobile alimentée par les espaces accessibles.
+- 2FA obligatoire pour les fonctions à privilèges et les rôles de plateforme.
+
+### Corrigé
+
+- Déconnexion possible juste après un changement de compagnie (régénération de session supprimée, D-032).
+- Élisions « d'TRANSPRO » laissées par le rebranding.
+
 ## LOOP 02.B — multi-tenant, rôles et permissions
 
 ### Ajouté

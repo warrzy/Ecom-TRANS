@@ -1,14 +1,16 @@
 <script setup lang="ts">
+import { usePermissions } from '@/composables/usePermissions';
 import { isActive, visibleNavigation } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { Link, usePage } from '@inertiajs/vue3';
 import { TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui';
 import { computed } from 'vue';
 
+const { can } = usePermissions();
 const props = withDefaults(defineProps<{ collapsed?: boolean }>(), { collapsed: false });
 const emit = defineEmits<{ navigate: [] }>();
 const page = usePage();
-const groups = computed(() => visibleNavigation(page.props.app.demo, !!page.props.auth.user));
+const groups = computed(() => visibleNavigation(page.props.app.demo, !!page.props.auth.user, can));
 </script>
 
 <template>
@@ -24,11 +26,11 @@ const groups = computed(() => visibleNavigation(page.props.app.demo, !!page.prop
                             <TooltipTrigger as-child>
                                 <Link
                                     :href="item.href"
-                                    :aria-current="isActive(item.href, page.url) ? 'page' : undefined"
+                                    :aria-current="isActive(item.href, page.url, item.exact) ? 'page' : undefined"
                                     :class="
                                         cn(
                                             'group touch-target flex items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary',
-                                            isActive(item.href, page.url)
+                                            isActive(item.href, page.url, item.exact)
                                                 ? 'bg-sidebar-accent text-sidebar-accent-foreground'
                                                 : 'text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
                                             props.collapsed && 'justify-center px-0',
@@ -41,7 +43,7 @@ const groups = computed(() => visibleNavigation(page.props.app.demo, !!page.prop
                                         :class="
                                             cn(
                                                 'size-[18px] shrink-0',
-                                                isActive(item.href, page.url)
+                                                isActive(item.href, page.url, item.exact)
                                                     ? 'text-sidebar-primary'
                                                     : 'text-sidebar-muted group-hover:text-sidebar-foreground',
                                             )

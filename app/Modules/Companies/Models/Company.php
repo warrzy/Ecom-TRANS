@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
@@ -27,6 +28,7 @@ use Illuminate\Support\Str;
  * @property string $timezone
  * @property CompanyStatus $status
  * @property array<string, mixed>|null $settings
+ * @property Carbon|null $created_at
  */
 #[Fillable(['name', 'slug', 'legal_name', 'country_code', 'currency', 'timezone', 'status', 'settings'])]
 class Company extends Model

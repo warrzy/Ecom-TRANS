@@ -80,7 +80,8 @@ final class ActiveCompany
             ?? throw new AuthorizationException("Vous n'avez pas accès à cette compagnie.");
 
         $previous = $this->tenant->id();
-        $session?->migrate(true);
+        // Pas de régénération de l'identifiant de session ici : l'identité ne change pas, et une
+        // régénération déconnecterait les requêtes encore en vol (autres onglets, navigation rapide).
         $this->activate($membership, $session, $user);
 
         $user->forceFill(['current_company_id' => $company->id])->saveQuietly();

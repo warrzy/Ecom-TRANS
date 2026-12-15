@@ -28,7 +28,7 @@ const { mobileOpen, closeMobile } = useSidebar();
                     </DialogClose>
                 </div>
                 <DialogTitle class="sr-only">Menu de navigation</DialogTitle>
-                <DialogDescription class="sr-only">Accès aux pages d'TRANSPRO</DialogDescription>
+                <DialogDescription class="sr-only">Accès aux pages de TRANSPRO</DialogDescription>
                 <div class="flex-1 overflow-y-auto px-3 py-6">
                     <SidebarNav @navigate="closeMobile" />
                 </div>

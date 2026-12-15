@@ -40,11 +40,13 @@ Route::middleware('guest')->group(function (): void {
     Route::get('/compte-suspendu', Auth\AccountSuspendedPage::class)->name('account.suspended');
 });
 
-Route::get('/invitations/{token}', Auth\InvitationPage::class)->middleware('guest')->name('invitations.show');
+// Page publique : formulaire d'activation pour un invité, ou « rejoindre » pour un compte connecté.
+Route::get('/invitations/{token}', Auth\InvitationPage::class)->name('invitations.show');
 Route::post('/invitations/{token}', Auth\AcceptInvitation::class)->middleware(['guest', 'throttle:auth'])->name('invitations.accept');
 
 Route::middleware('auth')->group(function (): void {
     Route::post('/deconnexion', Auth\Logout::class)->name('logout');
+    Route::post('/invitations/{token}/rejoindre', Auth\JoinCompanyWithInvitation::class)->middleware('throttle:auth')->name('invitations.join');
 
     Route::get('/email/verification', Auth\VerifyEmailPage::class)->name('verification.notice');
     Route::get('/email/verification/{id}/{hash}', Auth\VerifyEmail::class)->middleware(['signed', 'throttle:6,1'])->name('verification.verify');

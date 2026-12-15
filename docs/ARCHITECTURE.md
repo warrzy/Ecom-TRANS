@@ -75,3 +75,19 @@ app/Modules/Ticketing/
 Pipeline `web` : `PreventRequestForgery` (CSRF + origine) → `ContentSecurityPolicy` (nonce) → `TrackUserSession` (révocation, inactivité) → `EnsureAccountIsActive` → `HandleInertiaRequests`.
 
 Le modèle d'authentification est `App\Modules\Identity\Models\User` (`config/auth.php`).
+
+## Espaces métiers (LOOP 02)
+
+| Espace | Chemin | Accès | Statut |
+| --- | --- | --- | --- |
+| Mes compagnies | `/compagnies` | `auth` | développé |
+| Compagnie (administration) | `/app`, `/app/collaborateurs`, `/app/invitations`, `/app/roles`, `/app/journal`, `/app/acces-support` | `auth` + 2FA selon fonction + `company` + `can:<permission>` par écran | développé |
+| Administration ECOM TOUCH | `/super-admin`, `/super-admin/compagnies`, `/super-admin/demandes`, `/super-admin/journal` | `auth` + 2FA + `platform` + `can:platform.*` | socle (LOOP 03 pour la suite) |
+| Guichet, caisse, comptabilité, exploitation, parc, maintenance, colis, chauffeur, contrôleur | `/guichet`, `/caisse`, `/comptabilite`, `/exploitation`, `/parc`, `/maintenance`, `/colis`, `/chauffeur`, `/controleur` | `company` + permission du module | **planifié** : routes non enregistrées tant que le module n'est pas développé (D-031) |
+| Voyageur | `/voyageur` | `account.type:traveler` | planifié (LOOP 22) |
+
+La navigation est calculée à partir des permissions effectives dans la compagnie active (`tenancy.permissions`) et des permissions de plateforme : un lien n'apparaît que si l'écran existe et que l'utilisateur peut l'ouvrir. Les « tableaux de bord par métier » s'appuieront sur le même mécanisme (`company.view` + permission du module), écran par écran.
+
+Pipeline `web` (LOOP 02) : … → `EnsureAccountIsActive` → `ResolveActiveCompany` → `HandleInertiaRequests`. Alias : `company` (compagnie active obligatoire), `platform` (rôle de plateforme obligatoire).
+
+La double authentification est obligatoire pour les types de compte `platform_admin` et `company_manager`, pour tout rôle de plateforme, et pour les fonctions `owner`, `manager`, `company_admin` et `finance_manager` (`IDENTITY_2FA_REQUIRED_FOR_ROLES`).

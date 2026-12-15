@@ -28,6 +28,8 @@ return [
         'issuer' => env('APP_NAME', 'TRANSPRO'),
         // Types de comptes pour lesquels la double authentification est obligatoire.
         'required_for' => array_filter(explode(',', (string) env('IDENTITY_2FA_REQUIRED_FOR', 'platform_admin,company_manager'))),
+        // Fonctions de compagnie à privilèges élevés : 2FA obligatoire quel que soit le type de compte (LOOP 02).
+        'required_for_roles' => array_filter(explode(',', (string) env('IDENTITY_2FA_REQUIRED_FOR_ROLES', 'owner,manager,company_admin,finance_manager'))),
         'recovery_codes' => 8,
         'max_attempts' => 5,
     ],

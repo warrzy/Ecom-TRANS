@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePermissions } from '@/composables/usePermissions';
 import Kbd from '@/components/ui/Kbd.vue';
 import { useColorScheme } from '@/composables/useColorScheme';
 import { useSidebar } from '@/composables/useSidebar';
@@ -21,6 +22,7 @@ interface Command {
     run: () => void;
 }
 
+const { can } = usePermissions();
 const open = defineModel<boolean>('open', { default: false });
 const page = usePage();
 const { toggle: toggleTheme } = useColorScheme();
@@ -35,7 +37,7 @@ const demo = computed(() => (page.props as { demo?: DemoContext }).demo);
 const commands = computed<Command[]>(() => {
     const list: Command[] = [];
 
-    for (const group of visibleNavigation(page.props.app.demo, !!page.props.auth.user)) {
+    for (const group of visibleNavigation(page.props.app.demo, !!page.props.auth.user, can)) {
         for (const item of group.items) {
             list.push({
                 id: `nav:${item.href}`,
