@@ -28,6 +28,13 @@ final class RequireTwoFactorEnrollment
             return $next($request);
         }
 
+        if ($request->is('api', 'api/*')) {
+            return response()->json([
+                'message' => 'La double authentification est obligatoire pour ce compte : activez-la depuis l’espace web avant d’utiliser l’application.',
+                'code' => 'two_factor_enrollment_required',
+            ], 403);
+        }
+
         return redirect()->route('account.security')->with('warning', 'La double authentification est obligatoire pour votre type de compte. Activez-la pour continuer.');
     }
 }

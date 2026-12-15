@@ -4,6 +4,7 @@ use App\Http\Middleware\HandleInertiaRequests;
 use App\Modules\Companies\Http\Middleware\EnsureActiveCompany;
 use App\Modules\Companies\Http\Middleware\EnsurePlatformAccess;
 use App\Modules\Companies\Http\Middleware\ResolveActiveCompany;
+use App\Modules\Core\Http\Api\ApiExceptionRenderer;
 use App\Modules\Core\Http\Middleware\ContentSecurityPolicy;
 use App\Modules\Core\Http\Middleware\SecurityHeaders;
 use App\Modules\Identity\Http\Middleware\EnsureAccountIsActive;
@@ -49,6 +50,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         // Jamais de secret réaffiché ni conservé en session après une erreur de validation.
         $exceptions->dontFlash(['password', 'password_confirmation', 'current_password', 'code', 'recovery_code', 'token']);
+
+        // API v1 : format d'erreur standard ({message, code, errors?}).
+        $exceptions->render(fn (Throwable $e, Request $request) => ApiExceptionRenderer::render($e, $request));
 
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api', 'api/*') || $request->expectsJson(),
