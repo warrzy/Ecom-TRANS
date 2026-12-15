@@ -3,7 +3,9 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage sémantique à partir de la première mise en production.
 
 ## [Non publié] — LOOP 00
+
 ### Ajouté
+
 - Socle Laravel 13 (PHP 8.3), PostgreSQL, Redis, Sanctum, Horizon, Spatie Permission.
 - Frontend Vue 3 + TypeScript strict + Inertia v3 + Tailwind 4, composants façon shadcn-vue.
 - Monolithe modulaire `app/Modules` (33 modules, découverte automatique des fournisseurs).
