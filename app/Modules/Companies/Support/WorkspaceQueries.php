@@ -79,7 +79,7 @@ final class WorkspaceQueries
     }
 
     /**
-     * @param  array{q?: string|null, role?: string|null, status?: string|null, kind?: string|null}  $filters
+     * @param  array{q?: string|null, role?: string|null, status?: string|null, kind?: string|null, sort?: string|null}  $filters
      * @return Builder<CompanyMembership>
      */
     public function members(array $filters): Builder
@@ -104,8 +104,17 @@ final class WorkspaceQueries
                     ->orWhereRaw('LOWER(email) LIKE ?', [$like])
                     ->when(strlen($digits) >= 4, fn (Builder $p) => $p->orWhere('phone', 'like', '%'.$digits.'%')));
             })
-            ->orderByRaw("CASE status WHEN 'active' THEN 0 WHEN 'suspended' THEN 1 ELSE 2 END")
-            ->orderByDesc('joined_at')->orderBy('id');
+            ->when($filters['sort'] ?? null, function (Builder $q, string $sort): void {
+                // Tri explicite (API) : name, joined_at, last_active_at ; préfixe « - » = décroissant.
+                $desc = str_starts_with($sort, '-');
+                $column = ltrim($sort, '-');
+                if ($column === 'name') {
+                    $q->orderBy(User::query()->select('last_name')->whereColumn('users.id', 'company_memberships.user_id')->limit(1), $desc ? 'desc' : 'asc');
+                } else {
+                    $q->orderBy($column, $desc ? 'desc' : 'asc');
+                }
+            }, fn (Builder $q) => $q->orderByRaw("CASE status WHEN 'active' THEN 0 WHEN 'suspended' THEN 1 ELSE 2 END")->orderByDesc('joined_at'))
+            ->orderBy('id');
     }
 
     /**
