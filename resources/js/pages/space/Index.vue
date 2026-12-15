@@ -30,6 +30,7 @@ const props = defineProps<{
 }>();
 
 const page = usePage();
+const activeCompany = computed(() => page.props.tenancy?.active ?? null);
 const user = computed(() => page.props.auth.user);
 
 const checks = computed(() => [
@@ -121,7 +122,18 @@ const checks = computed(() => [
                                     : 'Votre rattachement apparaîtra ici après validation.'
                             "
                         />
-                        <p class="mt-4 text-xs text-muted-foreground">
+                        <div v-if="activeCompany" class="mt-4 flex flex-wrap items-center gap-3">
+                            <Link
+                                href="/app"
+                                class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+                                data-testid="open-workspace"
+                                >Ouvrir l’espace {{ activeCompany.name }}<ChevronRight class="size-4" aria-hidden="true"
+                            /></Link>
+                            <Link v-if="memberships.length > 1" href="/compagnies" class="text-sm font-medium text-primary hover:underline"
+                                >Changer de compagnie</Link
+                            >
+                        </div>
+                        <p v-else class="mt-4 text-xs text-muted-foreground">
                             Les outils de gestion de compagnie s'ouvrent progressivement selon votre rôle.
                         </p>
                     </CardContent>

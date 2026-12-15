@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePermissions } from '@/composables/usePermissions';
 import { useSidebar } from '@/composables/useSidebar';
 import { isActive, visibleNavigation } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
@@ -10,10 +11,11 @@ import { computed } from 'vue';
  * Navigation mobile par onglets : les 3 destinations principales du profil
  * connecté (ou du visiteur) + « Menu » qui ouvre la navigation complète.
  */
+const { can } = usePermissions();
 const page = usePage();
 const { openMobile } = useSidebar();
 const tabs = computed(() =>
-    visibleNavigation(page.props.app.demo, !!page.props.auth.user)
+    visibleNavigation(page.props.app.demo, !!page.props.auth.user, can)
         .flatMap((g) => g.items)
         .slice(0, 3),
 );
@@ -29,11 +31,11 @@ const tabs = computed(() =>
             <li v-for="tab in tabs" :key="tab.href">
                 <Link
                     :href="tab.href"
-                    :aria-current="isActive(tab.href, page.url) ? 'page' : undefined"
+                    :aria-current="isActive(tab.href, page.url, tab.exact) ? 'page' : undefined"
                     :class="
                         cn(
                             'flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium',
-                            isActive(tab.href, page.url) ? 'text-primary' : 'text-muted-foreground',
+                            isActive(tab.href, page.url, tab.exact) ? 'text-primary' : 'text-muted-foreground',
                         )
                     "
                 >

@@ -16,6 +16,28 @@ describe('navigation', () => {
         expect(hrefs(false, true)).toEqual(['/espace', '/compte/profil', '/compte/securite', '/compte/sessions', '/', '/feuille-de-route']);
     });
 
+    it('shows company and platform entries only with their permission', () => {
+        const granted = new Set(['company.view', 'members.view']);
+        const items = visibleNavigation(false, true, (p) => granted.has(p)).flatMap((g) => g.items.map((i) => i.href));
+        expect(items).toContain('/app');
+        expect(items).toContain('/app/collaborateurs');
+        expect(items).not.toContain('/app/roles');
+        expect(items).not.toContain('/super-admin');
+
+        const platform = visibleNavigation(false, true, (p) => p === 'platform.any' || p === 'platform.companies.view').flatMap((g) =>
+            g.items.map((i) => i.href),
+        );
+        expect(platform).toEqual(expect.arrayContaining(['/super-admin', '/super-admin/compagnies']));
+        expect(platform).not.toContain('/super-admin/demandes');
+        expect(platform).not.toContain('/app');
+    });
+
+    it('matches space home pages exactly', () => {
+        expect(isActive('/app', '/app/collaborateurs', true)).toBe(false);
+        expect(isActive('/app', '/app', true)).toBe(true);
+        expect(isActive('/app/collaborateurs', '/app/collaborateurs/12')).toBe(true);
+    });
+
     it('detects the active entry, ignoring the query string', () => {
         expect(isActive('/demo', '/demo?agency=banfora')).toBe(true);
         expect(isActive('/', '/demo')).toBe(false);

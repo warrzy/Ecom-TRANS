@@ -11,7 +11,11 @@ export function usePermissions() {
     const permissions = computed(() => new Set(page.props.tenancy?.permissions ?? []));
     const platform = computed(() => new Set(page.props.tenancy?.platform?.permissions ?? []));
 
-    const can = (permission: string): boolean => (permission.startsWith('platform.') ? platform.value : permissions.value).has(permission);
+    const can = (permission: string): boolean => {
+        // « platform.any » : tout rôle de plateforme (accès au tableau de bord /super-admin).
+        if (permission === 'platform.any') return page.props.tenancy?.platform != null;
+        return (permission.startsWith('platform.') ? platform.value : permissions.value).has(permission);
+    };
     const canAny = (...list: string[]): boolean => list.some(can);
 
     return { can, canAny, activeCompany: computed(() => page.props.tenancy?.active ?? null) };
