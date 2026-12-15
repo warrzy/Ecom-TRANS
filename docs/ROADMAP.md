@@ -65,7 +65,7 @@ Source de vérité des statuts affichés dans l'application : `config/ecomtrans.
 
 ## LOOP 01 — Authentification et sécurité
 
-**Statut :** 🟠 En cours · **Dépendances :** 00
+**Statut :** 🟢 Validée (15/12/2026) · **Dépendances :** 00
 
 **Objectifs.** Connexion sécurisée des utilisateurs (session web + jetons Sanctum), réinitialisation et 2FA.
 

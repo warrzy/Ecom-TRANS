@@ -4,7 +4,7 @@ Plateforme SaaS de gestion des compagnies de transport routier de voyageurs, de 
 
 [![CI](https://github.com/warrzy/Ecom-TRANS/actions/workflows/ci.yml/badge.svg)](https://github.com/warrzy/Ecom-TRANS/actions/workflows/ci.yml)
 
-> Statut : **LOOP 00 validée**, **LOOP 01** (authentification et sécurité) implémentée.
+> Statut : **LOOP 00 validée**, **LOOP 01 validée** (authentification et sécurité). Prochaine étape : LOOP 02.
 
 ## Démarrage rapide
 

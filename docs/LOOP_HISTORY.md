@@ -57,3 +57,7 @@ Module Identity complet : connexion e-mail/téléphone, se souvenir de moi, déc
 ### Résultats (dernier `make verify`)
 
 Pest 153/153 (744 assertions) · Vitest 25/25 · Playwright 54/54 (bureau, tablette, mobile) · Larastan niveau 8 : 0 erreur · Pint, ESLint, Prettier, vue-tsc : OK · build de production OK. Régression LOOP 00 : 42 tests Pest, 15 Vitest et 22 Playwright toujours verts (1 test adapté : module Identity désormais actif ; chemins `/dashboard` → `/demo`).
+
+### Publication et CI
+
+Branche `feature/loop-01-authentication-security`, PR #2 (empilée sur #1). CI verte au premier passage sur les 4 jobs : https://github.com/warrzy/Ecom-TRANS/actions/runs/49565414932

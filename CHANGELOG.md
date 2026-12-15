@@ -2,7 +2,7 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage sémantique à partir de la première mise en production.
 
-## [Non publié] — LOOP 01
+## LOOP 01 — validée le 15/12/2026
 
 ### Ajouté
 
