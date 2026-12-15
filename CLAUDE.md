@@ -1,10 +1,10 @@
-# CLAUDE.md — Mémoire de travail ECOM TRANS
+# CLAUDE.md — Mémoire de travail TRANSPRO
 
 Lire ce fichier en premier à chaque session, puis `docs/CURRENT_TASK.md`, `docs/PROGRESS.md`, `docs/KNOWN_ISSUES.md`.
 
 ## Projet
 
-ECOM TRANS (éditeur ECOM TOUCH) — SaaS multi-tenant de gestion des compagnies de transport routier (voyageurs, colis, marchandises) en Afrique de l'Ouest (BF, ML, NE, BJ, TG, CI). Français, XOF, Africa/Ouagadougou.
+TRANSPRO (anciennement ECOM TRANS ; éditeur ECOM TOUCH, signature « par ECOM TOUCH ») — SaaS multi-tenant de gestion des compagnies de transport routier (voyageurs, colis, marchandises) en Afrique de l'Ouest (BF, ML, NE, BJ, TG, CI). Français, XOF, Africa/Ouagadougou.
 Dépôt : https://github.com/warrzy/Ecom-TRANS · branche principale `main` · une branche par loop (`feature/loop-XX-…`).
 
 ## Stack réelle
@@ -21,6 +21,17 @@ PHP 8.3 · Laravel 13 · PostgreSQL 16 · Redis 7 · Sanctum · Horizon · Spati
 - Espaces : public, `/demo` (démonstration), invités (`guest`), privé (`/espace`, `/compte/*`) ; cloisonnement futur via `account.type:…`.
 - UI : aucune navigation fictive, aucune fonctionnalité présentée comme opérationnelle si elle ne l'est pas. Données de démonstration toujours étiquetées ; mode démo forcé à `false` en production.
 - Jamais : supprimer un test pour masquer un problème, désactiver TLS, versionner un secret, force push.
+
+## Identité de marque
+
+- Nom, signature, couleurs et fichiers de logo : `config/brand.php` (partagé à Inertia sous `brand`, composable `useBrand()`), logos dans `public/brand/`, composants `AppLogo` / `BrandMark`. Ne jamais écrire le nom en dur dans un composant.
+- Identifiants techniques conservés malgré le rebranding (D-025) : dépôt `Ecom-TRANS`, `config('ecomtrans')`, variables `ECOMTRANS_*`, bases `ecomtrans*`, clés localStorage `ecomtrans-*`.
+- Contrastes : `--primary` clair = #047857 (texte blanc AA), orange = fond avec texte #0F172A ; test `tests/e2e/a11y.spec.ts` (axe, WCAG 2.1 AA, thèmes clair et sombre) obligatoire.
+- Captures : tout QR code, secret ou code de récupération porte `data-sensitive` (flouté par la fixture Playwright) ; les scénarios 2FA n'enregistrent ni trace ni vidéo.
+
+## Règles permanentes à évaluer dans chaque loop
+
+Chaque loop documente, dans `docs/PROGRESS.md`, son impact sur : compatibilité Web, Android, iOS, PWA, tablettes et terminaux tactiles de guichet ; API `/api/v1` indépendante du frontend ; administration centrale SaaS ; tableaux de bord par métier ; isolation multi-tenant ; abonnements et paiements (SaaS séparés des paiements billets) ; fonctionnement hors connexion contrôlé ; e-mails transactionnels (SMTP Hostinger) et marketing (API MailerLite) ; notifications push ; équipements physiques (impression thermique 58/80 mm, ESC/POS, lecture QR et codes-barres). Une fonctionnalité non développée n'est jamais présentée comme disponible.
 
 ## Commandes
 

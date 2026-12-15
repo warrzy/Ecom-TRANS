@@ -1,6 +1,6 @@
 # Contexte du projet
 
-**ECOM TRANS** est une plateforme SaaS éditée par **ECOM TOUCH** pour les compagnies de transport routier de voyageurs, de colis et de marchandises en Afrique de l'Ouest.
+**TRANSPRO** (anciennement ECOM TRANS) est une plateforme SaaS éditée par **ECOM TOUCH** pour les compagnies de transport routier de voyageurs, de colis et de marchandises en Afrique de l'Ouest.
 
 ## Marché et périmètre
 

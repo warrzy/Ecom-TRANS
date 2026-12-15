@@ -2,6 +2,28 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage sémantique à partir de la première mise en production.
 
+## LOOP 02.A — rebranding TRANSPRO et corrections UI
+
+### Modifié
+
+- Nom commercial : **TRANSPRO** (par ECOM TOUCH), anciennement ECOM TRANS ; identité centralisée (`config/brand.php`, `useBrand()`).
+- Nouveau logo SVG original (horizontal clair/sombre, compact, icône, favicon, icônes PWA 192/512/maskable/Apple) et manifeste PWA.
+- Inscription compagnie en 3 étapes (compagnie, responsable, sécurité) avec validation par étape et récapitulatif.
+- Carte du réseau redessinée (fond, pays, golfe de Guinée) avec animations discrètes respectant `prefers-reduced-motion`.
+- Contrastes WCAG AA (primaire #047857, texte sombre sur orange, badges), noms accessibles des liens de logo et des menus.
+- Champs de formulaire harmonisés (44 px sur mobile), liens d'inscription tactiles sur l'écran de connexion.
+
+### Ajouté
+
+- Barre d'onglets mobile (3 destinations + menu complet).
+- Audit d'accessibilité axe-core (clair et sombre) ; tests E2E de l'inscription en 3 étapes et de l'affichage des numéros internationaux.
+- Floutage des QR codes et secrets 2FA dans les captures automatiques ; pas de trace ni de vidéo pour le scénario 2FA.
+
+### Corrigé
+
+- Double affichage de l'indicatif (+226) sur un numéro déjà enregistré.
+- Mentions « LOOP 00 » retirées des interfaces.
+
 ## LOOP 01 — validée le 15/12/2026
 
 ### Ajouté

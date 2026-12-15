@@ -1,4 +1,4 @@
-# ROADMAP — ECOM TRANS
+# ROADMAP — TRANSPRO
 
 Source de vérité des statuts affichés dans l'application : `config/ecomtrans.php` (clé `loops`). Ce document détaille chaque loop ; il est mis à jour à la fin de chaque loop.
 
