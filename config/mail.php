@@ -110,9 +110,26 @@ return [
     |
     */
 
+    /*
+    | Bac à sable : tous les e-mails sont redirigés vers une seule adresse de test
+    | (recette, démonstration). Jamais un substitut de Mailpit en développement.
+    */
+    'sandbox' => [
+        'enabled' => (bool) env('MAIL_SANDBOX', false),
+        'to' => env('MAIL_SANDBOX_TO'),
+    ],
+
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
+    ],
+
+    /*
+    | Modèles HTML aux couleurs TRANSPRO (resources/views/vendor/mail, thème « transpro »).
+    */
+    'markdown' => [
+        'theme' => env('MAIL_MARKDOWN_THEME', 'transpro'),
+        'paths' => [resource_path('views/vendor/mail')],
     ],
 
 ];

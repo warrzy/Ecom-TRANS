@@ -61,3 +61,29 @@ Pest 153/153 (744 assertions) · Vitest 25/25 · Playwright 54/54 (bureau, table
 ### Publication et CI
 
 Branche `feature/loop-01-authentication-security`, PR #2 (empilée sur #1). CI verte au premier passage sur les 4 jobs : https://github.com/warrzy/Ecom-TRANS/actions/runs/49565414932
+
+## LOOP 02 — Multi-tenant, rôles et permissions (2026-12-16)
+
+### Réalisé
+
+Cinq sous-lots fusionnés par commit de fusion (sans force push) après CI verte :
+
+- **02.A (#3)** : rebranding TRANSPRO (logo SVG original et déclinaisons, manifeste, identité centralisée), inscription compagnie en 3 étapes, carte animée, navigation mobile par onglets, contrastes AA et audit axe-core, floutage des secrets 2FA dans les captures.
+- **02.B (#4)** : Spatie teams par compagnie, 21 rôles système, rôles personnalisés, catalogue et matrice générée, compagnie active, refus par défaut, garde-fous, rôles de plateforme, accès support, journal d'audit, isolation des files.
+- **02.C (#5)** : espace `/app` (collaborateurs, invitations, rôles, journal, accès support), socle `/super-admin`, adhésion multi-compagnies par invitation, 2FA des fonctions à privilèges.
+- **02.D (#6)** : API v1 (jetons d'appareil, 2FA par défi, compte, compagnies, collaborateurs, invitations, rôles), contrat OpenAPI 3.1, tests de contrat, client TypeScript.
+- **02.E (#7)** : e-mails transactionnels (modèles TRANSPRO, file, journal, anti-doublon, bac à sable, SMTP depuis /super-admin, test), MailerLite (préparé), PWA, file hors connexion, adaptateurs matériels, documentation (25 documents).
+
+### Corrections automatiques (boucles A/B/C)
+
+| # | Problème | Cause racine | Correction |
+| --- | --- | --- | --- |
+| 1 | Job CI Docker en échec après rebranding | contrôle `grep "ECOM TRANS"` hors du périmètre du remplacement | contrôle sur TRANSPRO |
+| 2 | Test E2E des départs en échec le soir | « Prochains départs » limités au jour courant | fenêtre glissante de 24 h (D-030) |
+| 3 | Contrastes insuffisants (axe) | blanc sur #059669 (3,8:1), texte gris clair | primaire #047857, textes et badges assombris (D-026) |
+| 4 | Migration Spatie teams en échec sur base neuve | tables créées directement en mode teams | migration à deux chemins (base existante / neuve) |
+| 5 | Déconnexion après changement de compagnie | régénération de session pendant des requêtes en vol | régénération supprimée (D-032) |
+| 6 | Compagnie résiduelle entre requêtes API | résolution faite une seule fois par instance | résolution systématique après authentification (D-037) |
+| 7 | Rechargement inattendu au premier passage PWA | `controllerchange` lors de `clients.claim()` | rechargement uniquement après mise à jour acceptée |
+| 8 | `openapi-typescript` incompatible | dépendance de TypeScript 5 | générateur maison testé (D-035) |
+| 9 | Élisions « d'TRANSPRO » | remplacement automatique du nom | corrigées à la main |

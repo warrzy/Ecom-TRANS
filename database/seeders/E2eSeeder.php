@@ -52,6 +52,10 @@ class E2eSeeder extends Seeder
         $company = Company::query()->where('slug', 'sahel-express')->firstOrFail();
         CompanyMembership::query()->create(['company_id' => $company->id, 'user_id' => $owner->id, 'role' => CompanyRole::Owner, 'status' => 'active', 'joined_at' => now()]);
 
+        // Compte ECOM TOUCH (super administrateur de la plateforme, 2FA).
+        $platform = $make('plateforme', ['phone' => '+22670000020', 'account_type' => AccountType::PlatformAdmin]);
+        $platform->forceFill(['platform_role' => 'super_admin', 'two_factor_secret' => self::TOTP_SECRET, 'two_factor_confirmed_at' => now()])->save();
+
         // Collaborateur de deux compagnies avec des rôles différents (LOOP 02).
         $multi = $make('multi', ['phone' => '+22670000019', 'account_type' => AccountType::Employee]);
         $second = Company::query()->where('slug', '!=', 'sahel-express')->orderBy('id')->firstOrFail();

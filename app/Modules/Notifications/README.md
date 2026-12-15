@@ -1,7 +1,7 @@
 # Module Notifications
 
-**Statut :** Planifié — aucun code pour l'instant
-**Loop de référence :** LOOP 20
+**Statut :** Partiel — e-mails transactionnels développés (LOOP 02) ; SMS, WhatsApp et push en LOOP 20
+**Loop de référence :** LOOP 02 (e-mails), LOOP 20 (autres canaux)
 
 SMS, WhatsApp, e-mails et notifications in-app.
 

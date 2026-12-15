@@ -22,6 +22,15 @@ PHP 8.3 · Laravel 13 · PostgreSQL 16 · Redis 7 · Sanctum · Horizon · Spati
 - UI : aucune navigation fictive, aucune fonctionnalité présentée comme opérationnelle si elle ne l'est pas. Données de démonstration toujours étiquetées ; mode démo forcé à `false` en production.
 - Jamais : supprimer un test pour masquer un problème, désactiver TLS, versionner un secret, force push.
 
+## Socle LOOP 02 (à réutiliser, ne pas recréer)
+
+- Compagnie active : `Companies\Support\ActiveCompany` ; routes métier : middleware `company` + `can:<ressource.action>` ; plateforme : `platform` + `can:platform.*`.
+- Droits : `Companies\Access\PermissionCatalog` / `RoleMatrix` (source unique ; `access:sync`, `access:matrix > docs/PERMISSIONS_MATRIX.md`) ; garde-fous dans `Companies\Support\AccessGuard` (toujours passer par lui dans les Actions).
+- Journal : `Audit\Support\AuditLogger::record()` (jamais de secret ; assaini).
+- E-mails : étendre `Notifications\Mail\TransproMailNotification` (file, journal, anti-doublon) ; jamais d'envoi réel en test.
+- API : contrat `docs/api/openapi.yaml` d'abord, puis `npm run api:types` ; réponses via `Core\Http\Api\ApiResponse` ; tests de contrat obligatoires.
+- Hors ligne : `resources/js/offline/outbox.ts` ; matériel : `resources/js/hardware/*`.
+
 ## Identité de marque
 
 - Nom, signature, couleurs et fichiers de logo : `config/brand.php` (partagé à Inertia sous `brand`, composable `useBrand()`), logos dans `public/brand/`, composants `AppLogo` / `BrandMark`. Ne jamais écrire le nom en dur dans un composant.

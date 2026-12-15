@@ -4,6 +4,7 @@ import Breadcrumbs, { type Crumb } from '@/components/app/Breadcrumbs.vue';
 import CommandPalette from '@/components/app/CommandPalette.vue';
 import ContextSelectors from '@/components/app/ContextSelectors.vue';
 import CompanySwitcher from '@/components/app/CompanySwitcher.vue';
+import ConnectivityStatus from '@/components/app/ConnectivityStatus.vue';
 import MobileNav from '@/components/app/MobileNav.vue';
 import MobileTabBar from '@/components/app/MobileTabBar.vue';
 import NotificationCenter from '@/components/app/NotificationCenter.vue';
@@ -97,6 +98,7 @@ watch(
                 </Link>
             </header>
 
+            <ConnectivityStatus />
             <div v-if="demo" class="border-b bg-highlight/[0.07]" data-testid="demo-banner">
                 <div class="flex flex-col gap-3 px-4 py-3 sm:px-6 md:flex-row md:items-center md:justify-between">
                     <p class="flex items-center gap-2 text-sm">

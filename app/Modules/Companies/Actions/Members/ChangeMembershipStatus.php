@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Companies\Actions\Members;
 
 use App\Modules\Audit\Support\AuditLogger;
+use App\Modules\Companies\Notifications\MembershipStatusChanged;
 use App\Modules\Companies\Support\AccessGuard;
 use App\Modules\Companies\Support\ActiveCompany;
 use App\Modules\Identity\Enums\MembershipStatus;
@@ -61,6 +62,9 @@ final class ChangeMembershipStatus
             }
         });
         Cache::forget(ActiveCompany::menuCacheKey($membership->user_id));
+        if ($membership->user->email !== null) {
+            $membership->user->notify(new MembershipStatusChanged($membership->refresh(), $status));
+        }
 
         $this->audit->record('member.'.match ($status) {
             MembershipStatus::Active => 'reactivated',

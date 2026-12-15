@@ -106,6 +106,13 @@ export const navigation: NavGroup[] = [
                 description: 'Compagnies en attente',
             },
             {
+                title: 'E-mails',
+                href: '/super-admin/e-mails',
+                icon: Mail,
+                permission: 'platform.mail.administer',
+                description: 'Serveur SMTP, test et journal des envois',
+            },
+            {
                 title: 'Journal plateforme',
                 href: '/super-admin/journal',
                 icon: FileClock,

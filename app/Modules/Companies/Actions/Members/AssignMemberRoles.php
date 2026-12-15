@@ -6,6 +6,7 @@ namespace App\Modules\Companies\Actions\Members;
 
 use App\Modules\Audit\Support\AuditLogger;
 use App\Modules\Companies\Models\Role;
+use App\Modules\Companies\Notifications\SensitivePermissionsChanged;
 use App\Modules\Companies\Support\AccessGuard;
 use App\Modules\Identity\Enums\CompanyRole;
 use App\Modules\Identity\Models\CompanyMembership;
@@ -48,6 +49,7 @@ final class AssignMemberRoles
         }
 
         $before = $this->guard->rolesOf($membership->user_id, $companyId);
+        $permissionsBefore = $this->guard->permissionsOf($membership->user, $companyId)->values()->all();
         $added = $roles->pluck('id')->diff($before->pluck('id'));
         $removed = $before->pluck('id')->diff($roles->pluck('id'));
 
@@ -72,6 +74,11 @@ final class AssignMemberRoles
 
         app(PermissionRegistrar::class)->forgetCachedPermissions();
         $membership->user->unsetRelation('roles')->unsetRelation('permissions');
+
+        $permissionsAfter = $this->guard->permissionsOf($membership->user, $companyId)->values()->all();
+        if ($membership->user->email !== null && SensitivePermissionsChanged::isSensitiveChange($permissionsBefore, $permissionsAfter)) {
+            $membership->user->notify(new SensitivePermissionsChanged($membership->refresh(), $actor->full_name));
+        }
 
         $this->audit->record('member.roles_changed', $actor, $membership, [
             'member_id' => $membership->user_id,

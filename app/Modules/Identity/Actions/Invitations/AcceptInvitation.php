@@ -11,6 +11,7 @@ use App\Modules\Identity\Enums\UserStatus;
 use App\Modules\Identity\Models\CompanyInvitation;
 use App\Modules\Identity\Models\CompanyMembership;
 use App\Modules\Identity\Models\User;
+use App\Modules\Identity\Notifications\WelcomeNotification;
 use App\Modules\Identity\Support\SecurityLog;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -76,6 +77,9 @@ final class AcceptInvitation
             return $user->refresh();
         });
 
+        if ($user->email !== null) {
+            $user->notify(new WelcomeNotification('activation', $invitation->company->name));
+        }
         $this->audit->record('member.joined', $user, $invitation, ['role' => $invitation->role->value, 'invited_by' => $invitation->invited_by], $invitation->company_id);
         $this->log->record(SecurityEventType::InvitationAccepted, $user, ['invitation_id' => $invitation->id, 'company_id' => $invitation->company_id]);
 

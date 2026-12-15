@@ -7,12 +7,20 @@ Jetons définis dans `resources/css/app.css` (variables CSS + `@theme inline` Ta
 | Rôle                      | Clair   | Sombre  | Usage                                            |
 | ------------------------- | ------- | ------- | ------------------------------------------------ |
 | Bleu nuit `--brand-night` | #0F172A | —       | Sidebar, en-tête public, texte principal         |
-| Vert émeraude `--primary` | #059669 | #10B981 | Actions principales, succès, graphique principal |
-| Orange `--highlight`      | #F97316 | #FB923C | Accents, mode démo, notifications                |
+| Vert émeraude `--primary` | #047857 (marque : #059669 / #10B981) | #10B981 | Actions principales, succès ; #047857 garantit 5,5:1 avec le blanc (D-026) |
+| Orange `--highlight`      | #F97316 (texte #0F172A) | #FB923C | Accents, mode démo, notifications ; texte sombre sur orange |
 | Fond `--background`       | #F8FAFC | #0B1120 | Fond d'application                               |
 | Blanc `--card`            | #FFFFFF | #111A2E | Cartes, popovers                                 |
 
 Sémantiques : `--success`, `--warning`, `--info`, `--destructive`, `--muted`, `--border`, `--ring`. Graphiques : `--chart-1` … `--chart-5`.
+
+## Identité TRANSPRO (LOOP 02)
+
+- Nom, signature (« par ECOM TOUCH »), couleurs et fichiers : `config/brand.php`, partagé à l'interface (`useBrand()`), aux e-mails et au manifeste. Ne jamais écrire le nom en dur.
+- Logo original (`public/brand/`) : icône (route en T émeraude, voie centrale, point d'arrivée orange), logo horizontal clair et sombre, version compacte, icône claire, favicon, icône masquable PWA ; `BrandMark.vue` et `AppLogo.vue` dans l'interface.
+- Animations discrètes (carte du réseau) désactivées si l'utilisateur préfère réduire les animations.
+- Accessibilité contrôlée automatiquement (axe-core, WCAG 2.1 AA, thèmes clair et sombre) ; cibles tactiles de 44 px sur mobile.
+- Mobile : barre d'onglets, tableaux convertis en cartes, dialogues en feuille ancrée en bas.
 
 ## Typographie
 

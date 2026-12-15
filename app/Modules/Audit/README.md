@@ -1,6 +1,6 @@
 # Module Audit
 
-**Statut :** Planifié — aucun code pour l'instant
+**Statut :** Actif — journal d'audit append-only, assaini et isolé par compagnie (LOOP 02)
 **Loop de référence :** LOOP 28
 
 Journal d'audit des actions sensibles.
