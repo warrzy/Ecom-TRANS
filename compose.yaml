@@ -8,8 +8,8 @@ x-app: &app
     dockerfile: docker/php/Dockerfile
     target: development
     args:
-      UID: ${UID:-1000}
-      GID: ${GID:-1000}
+      UID: ${APP_UID:-1000}
+      GID: ${APP_GID:-1000}
   image: ecomtrans-app:dev
   volumes:
     - .:/var/www/html
