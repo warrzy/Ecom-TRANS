@@ -37,7 +37,7 @@ Source de vérité des statuts affichés dans l'application : `config/ecomtrans.
 
 ## LOOP 00 — Initialisation et architecture
 
-**Statut :** 🟠 En cours · **Dépendances :** —
+**Statut :** 🟢 Validée (15/12/2026) · **Dépendances :** —
 
 **Objectifs.** Socle technique, architecture modulaire multi-tenant, design system, dashboard de démonstration, outillage qualité et CI.
 
@@ -65,7 +65,7 @@ Source de vérité des statuts affichés dans l'application : `config/ecomtrans.
 
 ## LOOP 01 — Authentification et sécurité
 
-**Statut :** ⚪ Planifiée · **Dépendances :** 00
+**Statut :** 🟠 En cours · **Dépendances :** 00
 
 **Objectifs.** Connexion sécurisée des utilisateurs (session web + jetons Sanctum), réinitialisation et 2FA.
 

@@ -2,7 +2,7 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage sémantique à partir de la première mise en production.
 
-## [Non publié] — LOOP 00
+## LOOP 00 — validée le 15/12/2026
 
 ### Ajouté
 
@@ -17,3 +17,4 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage
 - Tests : Pest (42), Vitest (15), Playwright (22) ; Larastan niveau 8 ; Pint ; ESLint ; Prettier.
 - Docker Compose (app, nginx, pgsql, redis, mailpit, horizon, scheduler), Makefile, GitHub Actions.
 - Outil de miroir Composer depuis GitHub (`tools/composer-mirror`).
+- Job CI `docker` : validation réelle de Docker Compose (build, démarrage, santé, migrations, workers).

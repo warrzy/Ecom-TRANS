@@ -10,6 +10,10 @@
 | ESLint 10 + Prettier | Vue/TS                                                                                              | `make lint`          | ✔                          |
 | vue-tsc              | TypeScript strict                                                                                   | `make typecheck`     | ✔                          |
 
+## Intégration continue
+
+Jobs `backend`, `frontend`, `e2e` et `docker` sur chaque PR et sur `main`. Le job `docker` construit les images (dev et production), démarre la pile, attend les healthchecks, migre les bases applicative et de test, vérifie la santé via Nginx, Horizon et le scheduler, affiche les journaux en cas d'échec et arrête proprement les conteneurs.
+
 ## Garde-fous E2E
 
 `tests/e2e/fixtures.ts` fait échouer tout test qui produit une erreur console, une exception de page ou une réponse HTTP ≥ 400 de l'application.

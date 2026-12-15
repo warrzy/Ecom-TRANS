@@ -30,4 +30,6 @@ PHP 8.3 · Laravel 13 · PostgreSQL 16 · Redis 7 · Sanctum · Horizon · Spati
 - Dépendances Composer : `tools/composer-mirror/make-mirror.sh install|update` (miroir local construit depuis les sources GitHub officielles ; le `composer.lock` versionné garde les URL GitHub officielles). Après toute commande qui réécrit le lock (`composer require`, `php artisan install:*`), relancer `python3 tools/composer-mirror/fixlock.py composer.lock` et vérifier `grep -c file:// composer.lock` = 0.
 - Navigateurs Playwright préinstallés dans `/opt/pw-browsers` (chromium-1243 ↔ @playwright/test **1.63.0**, ne pas monter la version sans vérifier).
 - Démarrer les services : `service postgresql start && service redis-server start` (rôle `ecomtrans` / mot de passe `secret`, bases `ecomtrans` et `ecomtrans_testing`).
-- Le démon Docker n'est pas disponible : les fichiers Docker sont validés par `docker compose config` seulement.
+- Le démon Docker n'est pas disponible ici : la validation réelle de Docker Compose est faite par le job CI `docker`.
+- CI : `gh api repos/warrzy/Ecom-TRANS/actions/runs?branch=<branche>` (GraphQL indisponible ; PR via `gh api repos/warrzy/Ecom-TRANS/pulls`). Le dépôt est public.
+- Ne jamais écrire de texte contenant des backticks dans un heredoc non protégé (`<<EOF`) : le shell les exécute. Utiliser `<<'EOF'` ou un fichier.

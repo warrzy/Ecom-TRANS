@@ -2,7 +2,9 @@
 
 Plateforme SaaS de gestion des compagnies de transport routier de voyageurs, de colis et de marchandises en Afrique de l'Ouest — par **ECOM TOUCH**.
 
-> Statut : **LOOP 00 — initialisation et architecture**. Le produit est en développement ; le tableau de bord actuel fonctionne sur des **données de démonstration** fictives.
+[![CI](https://github.com/warrzy/Ecom-TRANS/actions/workflows/ci.yml/badge.svg)](https://github.com/warrzy/Ecom-TRANS/actions/workflows/ci.yml)
+
+> Statut : **LOOP 00 validée**, LOOP 01 (authentification et sécurité) en cours.
 
 ## Démarrage rapide
 

@@ -21,6 +21,10 @@ Socle Laravel 13 / Vue 3 / Inertia 3 / Tailwind 4, PostgreSQL + Redis, architect
 | 9   | Test JSON Money                                 | Échappement `\u` dans une chaîne PHP entre apostrophes   | Comparaison sur JSON décodé                                          |
 | 10  | Tests PHP dépendants du build Vite              | Rendu Blade avec `@vite`                                 | `withoutVite()` dans `TestCase`                                      |
 
+### Publication et CI
+
+Branche `main` créée sur le commit initial (dépôt distant vide), branche `feature/loop-00-initialization` publiée, PR #1. CI verte sur les 4 jobs (backend, frontend, e2e, docker) : https://github.com/warrzy/Ecom-TRANS/actions/runs/49515324120
+
 ### Résultats des tests (dernier `make verify`)
 
 Pest 42/42 (301 assertions) · Vitest 15/15 · Playwright 22/22 · Larastan niveau 8 : 0 erreur · Pint, ESLint, Prettier, vue-tsc : OK · build de production OK.
