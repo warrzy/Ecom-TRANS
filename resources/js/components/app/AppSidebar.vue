@@ -21,9 +21,10 @@ const { collapsed, toggleCollapsed } = useSidebar();
         "
     >
         <div :class="cn('flex h-16 items-center border-b border-sidebar-border', collapsed ? 'justify-center px-2' : 'px-5')">
-            <Link href="/" aria-label="ECOM TRANS — accueil" class="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary">
+            <Link href="/" class="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-sidebar-primary">
                 <AppLogo :compact="collapsed" inverted />
-            </Link>
+                <span class="sr-only"> — accueil</span></Link
+            >
         </div>
 
         <div :class="cn('flex-1 overflow-y-auto py-6', collapsed ? 'px-3' : 'px-3')">

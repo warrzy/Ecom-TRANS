@@ -4,8 +4,10 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#0F172A">
-        <meta name="description" content="ECOM TRANS — gestion des compagnies de transport routier de voyageurs, colis et marchandises en Afrique de l'Ouest.">
+        <meta name="application-name" content="{{ config('brand.name') }}">
+        <meta name="description" content="{{ config('brand.name') }} ({{ config('brand.signature') }}) — gestion des compagnies de transport routier de voyageurs, colis et marchandises en Afrique de l'Ouest.">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
         <link rel="manifest" href="/manifest.webmanifest">
         {{-- Applique le thème avant le premier rendu pour éviter le flash --}}
         <script nonce="{{ Vite::cspNonce() }}">

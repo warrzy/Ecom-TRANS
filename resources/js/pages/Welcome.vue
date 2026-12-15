@@ -24,10 +24,15 @@ const spaces = [
         text: 'Paramétrage, lignes, tarifs, flotte, personnel et indicateurs de chaque compagnie.',
         loop: '04',
     },
-    { icon: Users, title: 'Agences et guichets', text: 'Vente de billets, colis, caisse et embarquement, y compris sur écran tactile.', loop: '11' },
-    { icon: Bus, title: 'Chauffeurs et contrôleurs', text: 'Feuille de route, contrôle des billets et suivi du voyage sur mobile.', loop: '23' },
-    { icon: Search, title: 'Comparateur public', text: 'Recherche et réservation en ligne de trajets entre compagnies.', loop: '21' },
-    { icon: UserRound, title: 'Espace voyageur', text: 'Billets, historique, colis et fidélité en un seul endroit.', loop: '22' },
+    {
+        icon: Users,
+        title: 'Agences et guichets',
+        text: 'Vente de billets, colis, caisse et embarquement, y compris sur écran tactile.',
+        status: 'soon',
+    },
+    { icon: Bus, title: 'Chauffeurs et contrôleurs', text: 'Feuille de route, contrôle des billets et suivi du voyage sur mobile.', status: 'soon' },
+    { icon: Search, title: 'Comparateur public', text: 'Recherche et réservation en ligne de trajets entre compagnies.', status: 'soon' },
+    { icon: UserRound, title: 'Espace voyageur', text: 'Billets, historique, colis et fidélité en un seul endroit.', status: 'soon' },
 ];
 
 const pillars = [
@@ -46,7 +51,7 @@ const pillars = [
     <div class="min-h-dvh bg-background">
         <header class="bg-night text-white">
             <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-                <Link href="/" aria-label="ECOM TRANS — accueil"><AppLogo inverted /></Link>
+                <Link href="/"><AppLogo inverted /><span class="sr-only"> — accueil</span></Link>
                 <nav aria-label="Navigation publique" class="flex items-center gap-1 sm:gap-2">
                     <Link
                         href="/feuille-de-route"
@@ -76,12 +81,12 @@ const pillars = [
                 class="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:pt-16 lg:pb-24"
             >
                 <div>
-                    <Badge class="border-emerald-400/30 bg-emerald-400/10 text-emerald-300">En développement · LOOP 00</Badge>
+                    <Badge class="border-emerald-400/30 bg-emerald-400/10 text-emerald-300">Version de développement</Badge>
                     <h1 class="mt-5 text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl">
                         Le système de gestion des compagnies de <span class="text-emerald-400">transport routier</span> d'Afrique de l'Ouest.
                     </h1>
                     <p class="mt-5 max-w-xl text-base text-pretty text-slate-300 sm:text-lg">
-                        Voyageurs, colis et marchandises : ECOM TRANS réunit billetterie, guichets, flotte, caisse et pilotage sur une plateforme SaaS
+                        Voyageurs, colis et marchandises : TRANSPRO réunit billetterie, guichets, flotte, caisse et pilotage sur une plateforme SaaS
                         multi-compagnies.
                     </p>
                     <div class="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
@@ -106,16 +111,16 @@ const pillars = [
         <main>
             <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="spaces-title">
                 <h2 id="spaces-title" class="text-2xl font-bold tracking-tight sm:text-3xl">Six espaces, une plateforme</h2>
-                <p class="mt-2 max-w-2xl text-muted-foreground">
-                    Chaque espace est livré par étapes. Le numéro de loop indique quand il est prévu dans la feuille de route.
-                </p>
+                <p class="mt-2 max-w-2xl text-muted-foreground">Chaque espace est livré par étapes ; la feuille de route détaille l'avancement.</p>
                 <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     <li v-for="space in spaces" :key="space.title" class="rounded-xl border bg-card p-5 shadow-xs">
                         <div class="flex items-center justify-between">
                             <span class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                 <component :is="space.icon" class="size-5" aria-hidden="true" />
                             </span>
-                            <Badge variant="secondary">Prévu · LOOP {{ space.loop }}</Badge>
+                            <Badge :variant="space.status === 'available' ? 'default' : 'secondary'">{{
+                                space.status === 'available' ? 'Disponible' : space.status === 'partial' ? 'En partie disponible' : 'Bientôt'
+                            }}</Badge>
                         </div>
                         <h3 class="mt-4 font-semibold">{{ space.title }}</h3>
                         <p class="mt-1.5 text-sm text-muted-foreground">{{ space.text }}</p>
@@ -155,7 +160,7 @@ const pillars = [
 
         <footer class="border-t">
             <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-muted-foreground sm:flex-row sm:justify-between sm:px-6">
-                <p>© {{ new Date().getFullYear() }} ECOM TOUCH — ECOM TRANS</p>
+                <p>© {{ new Date().getFullYear() }} ECOM TOUCH — TRANSPRO</p>
                 <p>Version de développement. Aucune donnée réelle n'est traitée à ce stade.</p>
             </div>
         </footer>

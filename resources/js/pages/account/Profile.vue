@@ -126,7 +126,6 @@ const notificationLabels = { email: 'E-mail', sms: 'SMS', whatsapp: 'WhatsApp', 
                                 :id="id"
                                 v-model="form.first_name"
                                 autocomplete="given-name"
-                                class="h-10"
                                 :aria-describedby="describedBy"
                                 :aria-invalid="invalid || undefined"
                             />
@@ -136,7 +135,6 @@ const notificationLabels = { email: 'E-mail', sms: 'SMS', whatsapp: 'WhatsApp', 
                                 :id="id"
                                 v-model="form.last_name"
                                 autocomplete="family-name"
-                                class="h-10"
                                 :aria-describedby="describedBy"
                                 :aria-invalid="invalid || undefined"
                             />
@@ -147,7 +145,6 @@ const notificationLabels = { email: 'E-mail', sms: 'SMS', whatsapp: 'WhatsApp', 
                                 v-model="form.email"
                                 type="email"
                                 autocomplete="email"
-                                class="h-10"
                                 :aria-describedby="describedBy"
                                 :aria-invalid="invalid || undefined"
                             />
@@ -176,7 +173,6 @@ const notificationLabels = { email: 'E-mail', sms: 'SMS', whatsapp: 'WhatsApp', 
                                 :id="id"
                                 v-model="form.city"
                                 autocomplete="address-level2"
-                                class="h-10"
                                 :aria-describedby="describedBy"
                                 :aria-invalid="invalid || undefined"
                             />

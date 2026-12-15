@@ -42,7 +42,6 @@ function submit(): void {
                     :id="id"
                     v-model="form.first_name"
                     autocomplete="given-name"
-                    class="h-11"
                     :aria-describedby="describedBy"
                     :aria-invalid="invalid || undefined"
                 />
@@ -52,7 +51,6 @@ function submit(): void {
                     :id="id"
                     v-model="form.last_name"
                     autocomplete="family-name"
-                    class="h-11"
                     :aria-describedby="describedBy"
                     :aria-invalid="invalid || undefined"
                 />
@@ -68,7 +66,6 @@ function submit(): void {
                     v-model="form.email"
                     type="email"
                     autocomplete="email"
-                    class="h-11"
                     :aria-describedby="describedBy"
                     :aria-invalid="invalid || undefined"
                 />
@@ -84,7 +81,7 @@ function submit(): void {
                 />
             </FormField>
             <FormField v-slot="{ id }" label="Pays de résidence" :error="form.errors.country_code" class="sm:col-span-2" required>
-                <NativeSelect :id="id" v-model="form.country_code" label="Pays de résidence" :options="countryOptions" class="[&_select]:h-11" />
+                <NativeSelect :id="id" v-model="form.country_code" label="Pays de résidence" :options="countryOptions" />
             </FormField>
             <FormField v-slot="{ id, describedBy, invalid }" label="Mot de passe" :error="form.errors.password" required>
                 <PasswordInput
@@ -108,7 +105,7 @@ function submit(): void {
             <input v-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
             <div class="sm:col-span-2">
                 <Checkbox v-model="form.terms" name="terms"
-                    >J'accepte les conditions d'utilisation et la politique de confidentialité d'ECOM TRANS.</Checkbox
+                    >J'accepte les conditions d'utilisation et la politique de confidentialité d'TRANSPRO.</Checkbox
                 >
                 <p v-if="form.errors.terms" class="mt-1 text-xs font-medium text-destructive" role="alert">{{ form.errors.terms }}</p>
             </div>

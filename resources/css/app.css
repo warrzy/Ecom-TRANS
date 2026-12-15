@@ -7,7 +7,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * ECOM TRANS — jetons du design system (voir docs/DESIGN_SYSTEM.md)
+ * TRANSPRO — jetons du design system (voir docs/DESIGN_SYSTEM.md)
  * Bleu nuit #0F172A · Vert émeraude #059669 · Orange #F97316
  * Fond #F8FAFC · Blanc #FFFFFF
  */
@@ -22,16 +22,16 @@
     --card-foreground: #0f172a;
     --popover: #ffffff;
     --popover-foreground: #0f172a;
-    --primary: #059669;
+    --primary: #047857;
     --primary-foreground: #ffffff;
     --secondary: #f1f5f9;
     --secondary-foreground: #0f172a;
     --muted: #f1f5f9;
-    --muted-foreground: #64748b;
+    --muted-foreground: #526077;
     --accent: #ecfdf5;
     --accent-foreground: #065f46;
     --highlight: #f97316;
-    --highlight-foreground: #ffffff;
+    --highlight-foreground: #0f172a;
     --destructive: #dc2626;
     --destructive-foreground: #ffffff;
     --success: #059669;
@@ -39,12 +39,12 @@
     --info: #2563eb;
     --border: #e2e8f0;
     --input: #e2e8f0;
-    --ring: #059669;
+    --ring: #047857;
     --radius: 0.75rem;
 
     --sidebar: #0f172a;
     --sidebar-foreground: #cbd5e1;
-    --sidebar-muted: #64748b;
+    --sidebar-muted: #94a3b8;
     --sidebar-accent: #1e293b;
     --sidebar-accent-foreground: #ffffff;
     --sidebar-border: #1e293b;
@@ -85,7 +85,7 @@
 
     --sidebar: #070d1a;
     --sidebar-foreground: #cbd5e1;
-    --sidebar-muted: #64748b;
+    --sidebar-muted: #94a3b8;
     --sidebar-accent: #131d33;
     --sidebar-accent-foreground: #ffffff;
     --sidebar-border: #131d33;

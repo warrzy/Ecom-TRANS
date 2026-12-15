@@ -74,14 +74,23 @@ final class DemoDataset
     }
 
     /**
-     * Upcoming departures (not yet left), soonest first.
+     * Upcoming departures (not yet left), soonest first, over a rolling 24 h
+     * window: in the evening, tomorrow's first departures follow (« Demain »).
      *
      * @return list<array<string, mixed>>
      */
     public function upcoming(int $limit = 50): array
     {
+        $tomorrow = array_map(
+            fn (array $d): array => ['time' => 'Demain '.$d['time']] + $d,
+            array_filter(
+                $this->departures($this->now->addDay()->startOfDay()),
+                fn (array $d): bool => CarbonImmutable::parse($d['departs_at'])->lessThan($this->now->addDay()),
+            ),
+        );
+
         $upcoming = array_filter(
-            $this->departures($this->now->startOfDay()),
+            [...$this->departures($this->now->startOfDay()), ...$tomorrow],
             fn (array $d): bool => in_array($d['status'], ['programme', 'embarquement'], true),
         );
 

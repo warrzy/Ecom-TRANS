@@ -26,12 +26,12 @@ final class CompanyApplicationReviewed extends Notification
         $mail = (new MailMessage)->greeting('Bonjour,')->salutation('L\'équipe ECOM TOUCH');
 
         if ($this->application->status === ApplicationStatus::Approved) {
-            return $mail->subject('Votre compagnie est activée — ECOM TRANS')
+            return $mail->subject('Votre compagnie est activée — TRANSPRO')
                 ->line("La compagnie « {$this->application->company_name} » est validée. Vous pouvez désormais vous connecter.")
                 ->action('Se connecter', route('login'));
         }
 
-        return $mail->subject('Votre demande d\'inscription — ECOM TRANS')
+        return $mail->subject('Votre demande d\'inscription — TRANSPRO')
             ->line("Nous ne pouvons pas donner suite à la demande de « {$this->application->company_name} ».")
             ->line('Motif : '.($this->application->rejection_reason ?? 'non précisé'));
     }

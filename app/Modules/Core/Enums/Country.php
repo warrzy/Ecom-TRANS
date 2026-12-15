@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Modules\Core\Enums;
 
 /**
- * Countries supported by ECOM TRANS. Add a case to extend coverage;
+ * Countries supported by TRANSPRO. Add a case to extend coverage;
  * every country carries its currency, timezone and dialing code.
  */
 enum Country: string

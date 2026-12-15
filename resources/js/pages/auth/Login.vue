@@ -33,7 +33,6 @@ function submit(): void {
                     name="identifier"
                     autocomplete="username"
                     autofocus
-                    class="h-11"
                     :aria-describedby="describedBy"
                     :aria-invalid="invalid || undefined"
                 />
@@ -61,10 +60,21 @@ function submit(): void {
             </Button>
         </form>
         <template v-if="canRegister" #footer>
-            Pas encore de compte ?
-            <Link href="/inscription" class="font-medium text-primary hover:underline">Créer un compte voyageur</Link>
-            <span class="mx-1">·</span>
-            <Link href="/inscription/compagnie" class="font-medium text-primary hover:underline">Inscrire ma compagnie</Link>
+            <p class="mb-3">Pas encore de compte ?</p>
+            <div class="grid gap-2 sm:grid-cols-2" data-testid="register-links">
+                <Link
+                    href="/inscription"
+                    class="touch-target flex items-center justify-center rounded-lg border bg-card px-3 text-sm font-medium text-foreground hover:bg-muted"
+                >
+                    Compte voyageur
+                </Link>
+                <Link
+                    href="/inscription/compagnie"
+                    class="touch-target flex items-center justify-center rounded-lg border bg-card px-3 text-sm font-medium text-foreground hover:bg-muted"
+                >
+                    Inscrire ma compagnie
+                </Link>
+            </div>
         </template>
     </AuthLayout>
 </template>

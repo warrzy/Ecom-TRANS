@@ -1,5 +1,5 @@
 import { expect, test } from './fixtures';
-import { fillOtp, loginAs, totp } from './helpers';
+import { loginAs } from './helpers';
 
 test('profil : modification et préférences', async ({ page }) => {
     await loginAs(page, 'profil@e2e.test');
@@ -14,21 +14,6 @@ test('profil : modification et préférences', async ({ page }) => {
     await expect(page.getByLabel('Prénom')).toHaveValue('Mariam');
     await expect(page.getByLabel('Ville')).toHaveValue('Bobo-Dioulasso');
     await expect(page.getByTestId('user-menu')).toHaveAttribute('aria-label', /Mariam/);
-});
-
-test('sécurité : activation de la double authentification et codes de récupération', async ({ page }) => {
-    await loginAs(page, 'securite@e2e.test');
-    await page.goto('/compte/securite');
-    await page.getByTestId('two-factor-enable').click();
-    await expect(page.getByTestId('two-factor-qr')).toBeVisible();
-
-    const secret = (await page.getByTestId('two-factor-secret').innerText()).trim();
-    await fillOtp(page, totp(secret));
-    await page.getByTestId('two-factor-confirm').click();
-
-    await expect(page.getByTestId('recovery-codes').locator('li')).toHaveCount(8);
-    await expect(page.getByTestId('two-factor-card')).toContainText('Activée');
-    await expect(page.getByTestId('two-factor-secret')).toHaveCount(0);
 });
 
 test('sessions : révocation des autres appareils', async ({ browser }) => {

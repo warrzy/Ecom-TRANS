@@ -44,7 +44,7 @@ function toggle(): void {
                     v-model="form.recovery_code"
                     autocomplete="one-time-code"
                     placeholder="XXXXX-XXXXX"
-                    class="h-11 font-mono uppercase"
+                    class="font-mono uppercase"
                     :aria-describedby="describedBy"
                     :aria-invalid="invalid || undefined"
                 />

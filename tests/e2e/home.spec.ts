@@ -2,7 +2,7 @@ import { expect, test } from './fixtures';
 
 test('la page d’accueil présente le produit et mène au dashboard de démonstration', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle(/ECOM TRANS/);
+    await expect(page).toHaveTitle(/TRANSPRO/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('transport routier');
     await expect(page.getByTestId('countries').getByRole('listitem')).toHaveCount(6);
     await expect(page.getByTestId('countries')).toContainText("Côte d'Ivoire");

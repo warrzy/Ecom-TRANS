@@ -23,7 +23,7 @@ final class CompanyApplicationReceived extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject('Demande d\'inscription reçue — ECOM TRANS')
+            ->subject('Demande d\'inscription reçue — TRANSPRO')
             ->greeting('Bonjour,')
             ->line("Nous avons bien reçu la demande d'inscription de « {$this->application->company_name} ».")
             ->line('Notre équipe va l\'examiner ; vous recevrez un e-mail dès que votre espace compagnie sera activé.')

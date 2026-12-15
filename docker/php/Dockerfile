@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-# ECOM TRANS — image PHP-FPM (dev & prod). PHP 8.3 = version cible du composer.lock.
+# TRANSPRO — image PHP-FPM (dev & prod). PHP 8.3 = version cible du composer.lock.
 FROM php:8.3-fpm-bookworm AS base
 
 ARG UID=1000

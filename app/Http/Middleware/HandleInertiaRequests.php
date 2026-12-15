@@ -26,6 +26,12 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
+            'brand' => [
+                'name' => config('brand.name'),
+                'publisher' => config('brand.publisher'),
+                'signature' => config('brand.signature'),
+                'tagline' => config('brand.tagline'),
+            ],
             'app' => [
                 'name' => config('app.name'),
                 'locale' => app()->getLocale(),

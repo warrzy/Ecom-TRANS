@@ -4,6 +4,7 @@ import Breadcrumbs, { type Crumb } from '@/components/app/Breadcrumbs.vue';
 import CommandPalette from '@/components/app/CommandPalette.vue';
 import ContextSelectors from '@/components/app/ContextSelectors.vue';
 import MobileNav from '@/components/app/MobileNav.vue';
+import MobileTabBar from '@/components/app/MobileTabBar.vue';
 import NotificationCenter from '@/components/app/NotificationCenter.vue';
 import ThemeMenu from '@/components/app/ThemeMenu.vue';
 import UserMenu from '@/components/app/UserMenu.vue';
@@ -107,16 +108,17 @@ watch(
                 </div>
             </div>
 
-            <main id="contenu" class="flex-1 px-4 py-6 sm:px-6 lg:py-8">
+            <main id="contenu" class="flex-1 px-4 pt-6 pb-24 sm:px-6 lg:py-8">
                 <Alert v-if="page.props.flash.warning" tone="warning" class="mx-auto mb-6 max-w-5xl">{{ page.props.flash.warning }}</Alert>
                 <slot />
             </main>
 
-            <footer class="border-t px-4 py-4 text-xs text-muted-foreground sm:px-6">
-                © {{ new Date().getFullYear() }} ECOM TOUCH — ECOM TRANS · Version de développement (LOOP 01)
+            <footer class="hidden border-t px-4 py-4 text-xs text-muted-foreground sm:px-6 lg:block">
+                © {{ new Date().getFullYear() }} ECOM TOUCH — TRANSPRO · Version de développement
             </footer>
         </div>
     </div>
 
+    <MobileTabBar />
     <CommandPalette v-model:open="searchOpen" />
 </template>

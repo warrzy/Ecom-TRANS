@@ -25,7 +25,7 @@ return [
     ],
 
     'two_factor' => [
-        'issuer' => env('APP_NAME', 'ECOM TRANS'),
+        'issuer' => env('APP_NAME', 'TRANSPRO'),
         // Types de comptes pour lesquels la double authentification est obligatoire.
         'required_for' => array_filter(explode(',', (string) env('IDENTITY_2FA_REQUIRED_FOR', 'platform_admin,company_manager'))),
         'recovery_codes' => 8,

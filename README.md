@@ -1,4 +1,6 @@
-# ECOM TRANS
+# TRANSPRO — par ECOM TOUCH
+
+> Nom commercial depuis la LOOP 02 (anciennement « ECOM TRANS »). Le dépôt garde son nom `Ecom-TRANS`.
 
 Plateforme SaaS de gestion des compagnies de transport routier de voyageurs, de colis et de marchandises en Afrique de l'Ouest — par **ECOM TOUCH**.
 
