@@ -5,3 +5,7 @@ storage
 bootstrap/cache
 composer.lock
 package-lock.json
+
+# Fichiers générés depuis docs/api/openapi.yaml (npm run api:types)
+resources/js/api/schema.d.ts
+resources/js/api/routes.ts

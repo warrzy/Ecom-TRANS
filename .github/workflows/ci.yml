@@ -63,6 +63,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run lint
       - run: npm run format:check
+      - name: Contrat API (OpenAPI → JSON + types TypeScript à jour)
+        run: npm run api:check
       - run: npm run typecheck
       - run: npm run test
       - run: npm run build
