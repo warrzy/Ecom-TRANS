@@ -1,40 +1,39 @@
 <script setup lang="ts">
+import { useBrand } from '@/lib/brand';
 import { cn } from '@/lib/utils';
-import type { HTMLAttributes } from 'vue';
+import { computed, type HTMLAttributes } from 'vue';
+import BrandMark from './BrandMark.vue';
 
-const props = withDefaults(defineProps<{ compact?: boolean; inverted?: boolean; class?: HTMLAttributes['class'] }>(), {
+/**
+ * Logo TRANSPRO : horizontal (icône + nom + signature), compact (icône seule).
+ * « inverted » : texte clair pour les fonds sombres.
+ */
+const props = withDefaults(defineProps<{ compact?: boolean; inverted?: boolean; size?: number; class?: HTMLAttributes['class'] }>(), {
     compact: false,
     inverted: false,
+    size: 34,
+});
+const brand = useBrand();
+const split = computed(() => {
+    const name = brand.value.name;
+    return name.endsWith('PRO') ? [name.slice(0, -3), 'PRO'] : [name, ''];
 });
 </script>
 
 <template>
     <span :class="cn('flex items-center gap-2.5', props.class)">
-        <span class="relative flex size-8 shrink-0 items-center justify-center rounded-lg bg-emerald-brand text-white shadow-sm">
-            <svg
-                viewBox="0 0 24 24"
-                class="size-5"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-            >
-                <path d="M4 16V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9" />
-                <path d="M4 11h16" />
-                <path d="M3 16h18v2a1 1 0 0 1-1 1h-1" />
-                <path d="M5 19H4a1 1 0 0 1-1-1" />
-                <circle cx="7.5" cy="19" r="1.5" />
-                <circle cx="16.5" cy="19" r="1.5" />
-            </svg>
-            <span class="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full bg-orange-brand ring-2 ring-sidebar" />
-        </span>
+        <BrandMark :size="size" />
+        <span v-if="compact" class="sr-only">{{ brand.name }}</span>
         <span v-if="!compact" class="flex flex-col leading-none">
-            <span :class="cn('text-[15px] font-bold tracking-tight', inverted ? 'text-white' : 'text-foreground')">ECOM TRANS</span>
-            <span :class="cn('mt-0.5 text-[10px] font-medium tracking-wider uppercase', inverted ? 'text-sidebar-muted' : 'text-muted-foreground')"
-                >par ECOM TOUCH</span
-            >
+            <span class="text-[17px] font-extrabold tracking-tight">
+                <span :class="inverted ? 'text-white' : 'text-foreground'">{{ split[0] }}</span><span
+                    :class="inverted ? 'text-emerald-400' : 'text-primary'"
+                    >{{ split[1] }}</span
+                >
+            </span>
+            <span :class="cn('mt-1 text-[9.5px] font-semibold tracking-[0.14em] uppercase', inverted ? 'text-slate-400' : 'text-muted-foreground')">{{
+                brand.signature
+            }}</span>
         </span>
     </span>
 </template>

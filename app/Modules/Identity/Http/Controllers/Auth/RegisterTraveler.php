@@ -20,6 +20,6 @@ final class RegisterTraveler
 
         $next = $user->email !== null ? route('verification.notice') : route('phone.verification.notice');
 
-        return redirect($next)->with('success', 'Bienvenue sur ECOM TRANS ! Votre compte voyageur est créé.');
+        return redirect($next)->with('success', 'Bienvenue sur TRANSPRO ! Votre compte voyageur est créé.');
     }
 }

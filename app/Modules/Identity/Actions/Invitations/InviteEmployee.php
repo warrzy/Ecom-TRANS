@@ -65,7 +65,7 @@ final class InviteEmployee
         if ($invitation->email !== null) {
             Notification::route('mail', $invitation->email)->notify(new CompanyInvitationNotification($invitation, $url));
         } elseif ($invitation->phone !== null && $this->sms->isAvailable()) {
-            $this->sms->send($invitation->phone, "{$company->name} vous invite sur ECOM TRANS : {$url}");
+            $this->sms->send($invitation->phone, "{$company->name} vous invite sur TRANSPRO : {$url}");
         }
 
         $this->log->record(SecurityEventType::InvitationCreated, $inviter, ['invitation_id' => $invitation->id, 'role' => $role->value, 'company_id' => $company->id]);

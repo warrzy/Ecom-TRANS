@@ -6,7 +6,7 @@ import { createApp, h } from 'vue';
 import { Toaster } from 'vue-sonner';
 import 'vue-sonner/style.css';
 
-const appName = import.meta.env.VITE_APP_NAME || 'ECOM TRANS';
+const appName = import.meta.env.VITE_APP_NAME || 'TRANSPRO';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} · ${appName}` : appName),

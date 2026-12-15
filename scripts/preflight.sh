@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ECOM TRANS — vérification de l'environnement (outils, services, réseau).
+# TRANSPRO — vérification de l'environnement (outils, services, réseau).
 # Usage : scripts/preflight.sh [--no-network]
 # Code de sortie : 0 si tous les éléments obligatoires sont présents.
 set -uo pipefail

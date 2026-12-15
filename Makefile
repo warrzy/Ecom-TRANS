@@ -1,4 +1,4 @@
-# ECOM TRANS — commandes du projet. `make help` liste toutes les cibles.
+# TRANSPRO — commandes du projet. `make help` liste toutes les cibles.
 # Par défaut les commandes s'exécutent sur la machine hôte (PHP, Node, PostgreSQL, Redis locaux).
 # Les cibles up/down/restart/logs pilotent l'environnement Docker Compose.
 

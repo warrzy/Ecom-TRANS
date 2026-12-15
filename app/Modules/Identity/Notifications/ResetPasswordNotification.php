@@ -14,12 +14,12 @@ final class ResetPasswordNotification extends ResetPassword
         $minutes = (int) config('auth.passwords.users.expire', 60);
 
         return (new MailMessage)
-            ->subject('Réinitialisation de votre mot de passe — ECOM TRANS')
+            ->subject('Réinitialisation de votre mot de passe — TRANSPRO')
             ->greeting('Bonjour,')
-            ->line('Vous avez demandé à réinitialiser le mot de passe de votre compte ECOM TRANS.')
+            ->line('Vous avez demandé à réinitialiser le mot de passe de votre compte TRANSPRO.')
             ->action('Choisir un nouveau mot de passe', $this->resetUrl($notifiable))
             ->line("Ce lien est utilisable une seule fois et expire dans {$minutes} minutes.")
             ->line('Si vous n\'êtes pas à l\'origine de cette demande, ignorez ce message : votre mot de passe reste inchangé.')
-            ->salutation('L\'équipe ECOM TRANS');
+            ->salutation('L\'équipe TRANSPRO');
     }
 }

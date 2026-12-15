@@ -11,7 +11,7 @@ it('renders the public home page with the launch countries', function () {
             ->component('Welcome')
             ->has('countries', 6)
             ->where('countries.0.code', 'BF')
-            ->where('app.name', 'ECOM TRANS')
+            ->where('app.name', 'TRANSPRO')
             ->where('app.currency', 'XOF')
             ->where('app.timezone', 'Africa/Ouagadougou'));
 });

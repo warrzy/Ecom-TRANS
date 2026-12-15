@@ -42,7 +42,7 @@ final class RequestPasswordReset
             Password::broker()->sendResetLink(['email' => $user->email]);
         } elseif ($channel === 'phone' && $user->phone !== null && $this->sms->isAvailable()) {
             $code = $this->codes->issue($user, CodePurpose::PasswordReset, $user->phone);
-            $this->sms->send($user->phone, "ECOM TRANS : code de réinitialisation {$code}. Valable ".config('identity.codes.ttl_minutes').' minutes. Ne le communiquez à personne.');
+            $this->sms->send($user->phone, "TRANSPRO : code de réinitialisation {$code}. Valable ".config('identity.codes.ttl_minutes').' minutes. Ne le communiquez à personne.');
         }
 
         $this->log->record(SecurityEventType::PasswordResetRequested, $user, ['channel' => $channel]);

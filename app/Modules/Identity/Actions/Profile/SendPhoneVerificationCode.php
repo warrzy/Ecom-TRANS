@@ -28,7 +28,7 @@ final class SendPhoneVerificationCode
         }
 
         $code = $this->codes->issue($user, CodePurpose::PhoneVerification, $user->phone);
-        $this->sms->send($user->phone, "ECOM TRANS : votre code de vérification est {$code}. Il expire dans ".config('identity.codes.ttl_minutes').' minutes.');
+        $this->sms->send($user->phone, "TRANSPRO : votre code de vérification est {$code}. Il expire dans ".config('identity.codes.ttl_minutes').' minutes.');
     }
 
     /** Envoi « au mieux » (inscription) : sans fournisseur, l'utilisateur pourra réessayer plus tard. */

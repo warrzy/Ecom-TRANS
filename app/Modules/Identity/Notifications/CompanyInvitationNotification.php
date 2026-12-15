@@ -23,11 +23,11 @@ final class CompanyInvitationNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject("Invitation à rejoindre {$this->invitation->company->name} sur ECOM TRANS")
+            ->subject("Invitation à rejoindre {$this->invitation->company->name} sur TRANSPRO")
             ->greeting('Bonjour,')
-            ->line("{$this->invitation->company->name} vous invite à rejoindre son espace ECOM TRANS en tant que {$this->invitation->role->label()}.")
+            ->line("{$this->invitation->company->name} vous invite à rejoindre son espace TRANSPRO en tant que {$this->invitation->role->label()}.")
             ->action('Activer mon compte', $this->url)
             ->line('Cette invitation expire le '.$this->invitation->expires_at->translatedFormat('j F Y').'.')
-            ->salutation('L\'équipe ECOM TRANS');
+            ->salutation('L\'équipe TRANSPRO');
     }
 }
