@@ -17,7 +17,9 @@
         "format:check": "prettier --check resources/ tests/e2e/",
         "test": "vitest run",
         "test:watch": "vitest",
-        "test:e2e": "playwright test"
+        "test:e2e": "playwright test",
+        "api:types": "node scripts/api-contract.mjs",
+        "api:check": "node scripts/api-contract.mjs --check"
     },
     "dependencies": {
         "@inertiajs/vue3": "^3.11.0",

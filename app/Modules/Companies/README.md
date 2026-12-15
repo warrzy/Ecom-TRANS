@@ -1,6 +1,6 @@
 # Module Companies
 
-**Statut :** Actif (socle livré en LOOP 00)
+**Statut :** Actif — compagnies (LOOP 00), appartenances, rôles et permissions, compagnie active, espace /app et /super-admin, API (LOOP 02)
 **Loop de référence :** LOOP 04
 
 Compagnies de transport (tenants) : identité, pays, devise, fuseau, statut.

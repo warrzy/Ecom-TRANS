@@ -93,7 +93,9 @@ Source de vérité des statuts affichés dans l'application : `config/ecomtrans.
 
 ## LOOP 02 — Multi-tenant, rôles et permissions
 
-**Statut :** ⚪ Planifiée · **Dépendances :** 01
+**Statut :** 🟢 Livrée le 16/12/2026 (sous-lots 02.A à 02.E, PR #3 à #7) · **Dépendances :** 01
+
+> Réalisé au-delà du périmètre initial : rebranding TRANSPRO, espace `/app`, socle `/super-admin`, API v1 et contrat OpenAPI, e-mails transactionnels (SMTP Hostinger), socle PWA, adaptateurs matériels, file hors connexion. Voir PROGRESS.md.
 
 **Objectifs.** Rattachement des utilisateurs aux compagnies, résolution du tenant par requête, rôles Spatie par compagnie.
 

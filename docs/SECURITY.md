@@ -26,9 +26,21 @@
 - **Secrets jamais journalisés** : métadonnées d'événements filtrées (`SecurityLog::sanitize`), champs sensibles exclus de la session (`dontFlash`), paramètres `#[SensitiveParameter]`, aucun envoi OTP simulé en production.
 - **Surface réduite** : pas de route publique de service des fichiers privés (`filesystems.disks.local.serve = false`).
 
+## Autorisation, multi-tenant et API (LOOP 02)
+
+- **Droits par compagnie** (Spatie teams) ; refus par défaut des routes métier sans compagnie valide ; compagnie demandée par l'API jamais substituée.
+- **Garde-fous** : pas d'auto-attribution, délégation bornée aux droits de l'acteur, rôle propriétaire réservé aux propriétaires, dernier propriétaire protégé, rôles système immuables, permissions d'une compagnie inutilisables dans une autre (ROLES_PERMISSIONS.md).
+- **2FA obligatoire** aussi pour les fonctions propriétaire, directeur général, administrateur compagnie, responsable financier et tout rôle de plateforme.
+- **Plateforme sans accès aux données** des compagnies ; accès support accordé par la compagnie (72 h max, lecture seule, motif, double journal).
+- **Journal d'audit** append-only, assaini, isolé par compagnie ; alerte e-mail au collaborateur lors d'un changement de droits sensibles.
+- **API** : jetons Sanctum par appareil (empreinte seule en base, expiration 30 jours, révocation unitaire), défi 2FA chiffré à usage unique, verrouillage, codes d'erreur sans détail interne, CORS limité à `/api/*` sans cookies, lien d'invitation jamais renvoyé.
+- **Files d'attente** : la compagnie voyage avec chaque job (aucun job exécuté dans la mauvaise compagnie).
+- **E-mails** : journal sans contenu, destinataires masqués à l'affichage, identifiants SMTP chiffrés en base, mot de passe jamais réaffiché ni journalisé, aucun envoi réel en test.
+- **PWA** : seules les ressources publiques sont mises en cache ; CSP `worker-src 'self'`, `manifest-src 'self'`.
+- **Captures automatiques** : QR codes, secrets et codes de récupération 2FA floutés ; pas de trace E2E pour le scénario 2FA.
+
 ## À traiter dans les loops suivantes
 
-- LOOP 02 : autorisation (policies, Spatie teams), résolution du tenant, isolation des jobs/notifications/exports.
 - LOOP 28 : audit OWASP ASVS, dépendances (`composer audit`, `npm audit`), tests d'intrusion.
 
 ## Signalement

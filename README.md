@@ -41,7 +41,11 @@ make dev        # http://127.0.0.1:8000
 | `/connexion`, `/inscription`, `/inscription/compagnie`              | Connexion et inscriptions                                                           |
 | `/espace`, `/compte/profil`, `/compte/securite`, `/compte/sessions` | Espace privé (authentification requise)                                             |
 | `/feuille-de-route`                                                 | Avancement des 30 loops et des modules                                              |
-| `/api/v1/health`                                                    | Santé de l'API (base, Redis)                                                        |
+| `/compagnies`                                                       | Mes compagnies et changement de compagnie active                                    |
+| `/app/*`                                                            | Espace compagnie : collaborateurs, invitations, rôles, journal, accès support      |
+| `/super-admin/*`                                                    | Administration ECOM TOUCH (comptes de plateforme, 2FA)                              |
+| `/api/v1/*`                                                         | API REST (contrat : `docs/api/openapi.yaml`)                                        |
+| `/hors-ligne`, `/sw.js`                                             | PWA : page hors ligne, service worker                                               |
 
 ## Comptes et validation des compagnies
 
@@ -71,12 +75,18 @@ Canal SMS de développement : `IDENTITY_OTP_DRIVER=file` (codes dans `storage/fr
 | `make lint` / `make format`                        | Style (Pint, ESLint, Prettier)                                  |
 | `make typecheck` / `make analyse`                  | vue-tsc / Larastan niveau 8                                     |
 | `make verify`                                      | Boucle qualité complète                                         |
+| `npm run api:types` / `api:check`                  | Contrat API : génère / vérifie JSON et types TypeScript         |
+| `php artisan access:sync` / `access:matrix`        | Rôles et permissions : synchronisation / matrice Markdown       |
+| `php artisan access:expire-support`                | Clôture des accès support échus (planifiée toutes les heures)   |
 
 ## Documentation
 
 - [CLAUDE.md](CLAUDE.md) — mémoire de travail et règles
 - [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [BUSINESS_RULES](docs/BUSINESS_RULES.md) · [DATABASE](docs/DATABASE.md)
 - [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md) · [TESTING](docs/TESTING.md) · [SECURITY](docs/SECURITY.md) · [DEPLOYMENT](docs/DEPLOYMENT.md)
+- [MULTITENANCY](docs/MULTITENANCY.md) · [ROLES_PERMISSIONS](docs/ROLES_PERMISSIONS.md) · [PERMISSIONS_MATRIX](docs/PERMISSIONS_MATRIX.md) · [SAAS_ADMINISTRATION](docs/SAAS_ADMINISTRATION.md) · [SUBSCRIPTIONS](docs/SUBSCRIPTIONS.md)
+- [API_STRATEGY](docs/API_STRATEGY.md) · [API_REFERENCE](docs/API_REFERENCE.md) · [MOBILE_ARCHITECTURE](docs/MOBILE_ARCHITECTURE.md) · [PWA](docs/PWA.md) · [OFFLINE_STRATEGY](docs/OFFLINE_STRATEGY.md) · [HARDWARE_INTEGRATION](docs/HARDWARE_INTEGRATION.md)
+- [EMAIL_ARCHITECTURE](docs/EMAIL_ARCHITECTURE.md) · [SMTP_CONFIGURATION](docs/SMTP_CONFIGURATION.md) · [NOTIFICATIONS](docs/NOTIFICATIONS.md)
 - [ROADMAP](docs/ROADMAP.md) · [PROGRESS](docs/PROGRESS.md) · [CURRENT_TASK](docs/CURRENT_TASK.md) · [DECISIONS](docs/DECISIONS.md) · [KNOWN_ISSUES](docs/KNOWN_ISSUES.md) · [LOOP_HISTORY](docs/LOOP_HISTORY.md)
 
 © ECOM TOUCH — logiciel propriétaire.

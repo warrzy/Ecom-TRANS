@@ -1,16 +1,17 @@
 # Tâche en cours
 
-**Loop :** 02 — Multi-tenant, rôles et permissions (à démarrer)
-**Branche :** `feature/loop-01-authentication-security`
+**Loop :** 03 — Super administration SaaS (à démarrer)
+**Branche principale :** `main` (LOOP 00 à 02 fusionnées)
 
 ## État
 
-- LOOP 00 validée ; PR #1 verte, fusion dans `main` en attente de validation (KI-007).
-- LOOP 01 validée : `make verify` vert en local, CI verte (https://github.com/warrzy/Ecom-TRANS/actions/runs/49565414932). PR #2 empilée sur #1.
+- LOOP 02 livrée en cinq sous-lots fusionnés : 02.A rebranding et UI (#3), 02.B multi-tenant et rôles (#4), 02.C collaborateurs et espaces (#5), 02.D API v1 (#6), 02.E e-mails, PWA et fondations (#7).
+- À valider par ECOM TOUCH : connexion SMTP Hostinger réelle (identifiants à saisir dans `/super-admin/e-mails`, procédure dans SMTP_CONFIGURATION.md).
 
-## Prochaine loop : LOOP 02 — Multi-tenant, rôles et permissions
+## Prochaine loop : LOOP 03 — Super administration SaaS
 
-- Spatie Permission en mode `teams` (team = compagnie) ; projection de `CompanyRole` vers les rôles Spatie.
-- Middleware de résolution du tenant (compagnie active de l'utilisateur, sélecteur de compagnie réel).
-- Policies par module ; écrans d'invitation et de gestion des membres (actions déjà prêtes).
-- Isolation des jobs, notifications et exports par tenant.
+- Validation et refus des compagnies à l'écran (action `ReviewCompanyApplication` existante).
+- Suspension et réactivation d'une compagnie et des comptes.
+- Plans, abonnements, quotas, facturation SaaS (SUBSCRIPTIONS.md).
+- Support : demandes d'accès, suivi des accès accordés.
+- Statistiques globales (comptages uniquement, aucune donnée métier).

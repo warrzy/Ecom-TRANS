@@ -29,12 +29,24 @@ PostgreSQL 16. Base applicative `ecomtrans`, base de test `ecomtrans_testing` (t
 | user_sessions        | Sessions par appareil : empreinte de l'identifiant, IP, navigateur, système, appareil, « se souvenir », dernière activité, révocation                                                                                                            |
 | security_events      | Journal des événements sensibles (type, IP, agent, métadonnées assainies)                                                                                                                                                                        |
 | verification_codes   | Codes à usage unique (empreinte HMAC, expiration, essais)                                                                                                                                                                                        |
-| company_memberships  | Utilisateur ↔ compagnie avec rôle (projection Spatie en LOOP 02)                                                                                                                                                                                 |
+| company_memberships  | Utilisateur ↔ compagnie : fonction principale, statut (actif/suspendu/révoqué), type (membre/support), échéance, historique de statut, dernière utilisation                                                                                                                                                                                 |
 | company_invitations  | Invitations (jeton en SHA-256, rôle, expiration, acceptation, révocation)                                                                                                                                                                        |
 | company_applications | Demandes d'inscription de compagnies et leur instruction                                                                                                                                                                                         |
+
+## LOOP 02
+
+| Table | Rôle |
+| --- | --- |
+| roles (+ `company_id`, `label`, `description`, `is_system`) | rôles système (`company_id` NULL) et personnalisés ; unicité (compagnie, nom, garde) `NULLS NOT DISTINCT` |
+| model_has_roles / model_has_permissions (+ `company_id`) | attributions par compagnie (Spatie teams), clé étrangère vers `companies` |
+| users (+ `current_company_id`, `platform_role`) | dernière compagnie mémorisée ; rôle de plateforme ECOM TOUCH |
+| audit_logs | journal d'audit append-only (compagnie ou plateforme, acteur, action, sujet, propriétés assainies, IP) |
+| personal_access_tokens (+ `device_id`, `platform`, `ip_address`, `user_agent`) | jetons API par appareil |
+| email_logs | journal des e-mails (modèle, destinataire, statut, clé anti-doublon) — jamais le contenu |
+| platform_settings | réglages de plateforme chiffrés (SMTP…) |
 
 ## Seeders
 
 `DatabaseSeeder` → `DemoCompaniesSeeder` (2 compagnies fictives marquées `settings.is_demo`, idempotent, ignoré en production).
 
-`E2eSeeder` : comptes déterministes pour Playwright (base `ecomtrans_e2e`), refusé en production.
+`E2eSeeder` : comptes déterministes pour Playwright (base `ecomtrans_e2e`), refusé en production ; `multi@e2e.test` appartient à deux compagnies avec des rôles différents.
