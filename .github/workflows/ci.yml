@@ -178,7 +178,8 @@ jobs:
           curl -fsS "http://localhost:${APP_PORT}/" | grep -q "ECOM TRANS"
           curl -fsSI "http://localhost:${APP_PORT}/" | grep -qi "x-content-type-options: nosniff"
           curl -fsS "http://localhost:8025/api/v1/info" >/dev/null
-          test "$(docker compose run --rm -T app php artisan tinker --execute 'echo App\Modules\Companies\Models\Company::count();' | tail -1)" = "2"
+          test "$(docker compose exec -T pgsql psql -U ecomtrans -d ecomtrans -tAc 'select count(*) from companies')" = "2"
+          test "$(docker compose exec -T pgsql psql -U ecomtrans -d ecomtrans_testing -tAc "select count(*) from migrations")" -gt 0
 
       - name: Vérifier Horizon (workers) et le Scheduler
         run: |
