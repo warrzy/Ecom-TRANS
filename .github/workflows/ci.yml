@@ -175,7 +175,7 @@ jobs:
           health=$(curl -fsS "http://localhost:${APP_PORT}/api/v1/health")
           echo "$health"
           echo "$health" | jq -e '.status == "ok" and .checks.database and .checks.redis'
-          curl -fsS "http://localhost:${APP_PORT}/" | grep -q "ECOM TRANS"
+          curl -fsS "http://localhost:${APP_PORT}/" | grep -q "TRANSPRO"
           curl -fsSI "http://localhost:${APP_PORT}/" | grep -qi "x-content-type-options: nosniff"
           curl -fsS "http://localhost:8025/api/v1/info" >/dev/null
           test "$(docker compose exec -T pgsql psql -U ecomtrans -d ecomtrans -tAc 'select count(*) from companies')" = "2"
