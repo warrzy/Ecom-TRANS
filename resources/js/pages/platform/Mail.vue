@@ -44,12 +44,17 @@ const form = useForm({
     from_address: props.config.fromAddress ?? '',
     from_name: props.config.fromName ?? 'TRANSPRO',
 });
-const portOptions = [
+const standardPorts = [
     { value: '465', label: '465 — SSL/TLS (Hostinger)' },
     { value: '587', label: '587 — STARTTLS' },
     { value: '2525', label: '2525' },
     { value: '25', label: '25' },
 ];
+// Port actuel hors liste (ex. Mailpit 1025 en développement) : affiché, mais à remplacer pour enregistrer.
+const portOptions =
+    props.config.port !== null && !standardPorts.some((o) => o.value === String(props.config.port))
+        ? [{ value: String(props.config.port), label: `${props.config.port} — actuel (environnement)` }, ...standardPorts]
+        : standardPorts;
 const schemeOptions = [
     { value: 'smtps', label: 'smtps (SSL implicite)' },
     { value: 'smtp', label: 'smtp (STARTTLS)' },
