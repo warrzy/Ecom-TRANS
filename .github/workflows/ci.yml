@@ -75,7 +75,7 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_DB: ecomtrans
+          POSTGRES_DB: ecomtrans_e2e
           POSTGRES_USER: ecomtrans
           POSTGRES_PASSWORD: secret
         ports: ['5432:5432']
@@ -101,7 +101,6 @@ jobs:
           cp .env.example .env
           sed -i 's/^DB_PASSWORD=$/DB_PASSWORD=secret/' .env
           php artisan key:generate
-          php artisan migrate --force
       - run: npx playwright install --with-deps chromium
       - run: npm run build:only
       - run: npx playwright test
@@ -153,6 +152,7 @@ jobs:
       - name: Migrations (base applicative et base de test)
         run: |
           docker compose run --rm app php artisan migrate --force --seed
+          docker compose run --rm app php artisan storage:link --force
           docker compose run --rm -e DB_DATABASE=ecomtrans_testing app php artisan migrate --force
 
       - name: Démarrer l'application complète
