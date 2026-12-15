@@ -35,7 +35,7 @@ return [
 
     'loops' => [
         ['id' => '00', 'title' => 'Initialisation et architecture', 'status' => 'done'],
-        ['id' => '01', 'title' => 'Authentification et sécurité', 'status' => 'in_progress'],
+        ['id' => '01', 'title' => 'Authentification et sécurité', 'status' => 'done'],
         ['id' => '02', 'title' => 'Multi-tenant, rôles et permissions', 'status' => 'planned'],
         ['id' => '03', 'title' => 'Super administration SaaS', 'status' => 'planned'],
         ['id' => '04', 'title' => 'Compagnies, agences et gares', 'status' => 'planned'],

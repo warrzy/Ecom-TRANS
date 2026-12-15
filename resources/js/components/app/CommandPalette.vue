@@ -35,7 +35,7 @@ const demo = computed(() => (page.props as { demo?: DemoContext }).demo);
 const commands = computed<Command[]>(() => {
     const list: Command[] = [];
 
-    for (const group of visibleNavigation(page.props.app.demo)) {
+    for (const group of visibleNavigation(page.props.app.demo, !!page.props.auth.user)) {
         for (const item of group.items) {
             list.push({
                 id: `nav:${item.href}`,
@@ -59,7 +59,7 @@ const commands = computed<Command[]>(() => {
                 hint: agency.city,
                 icon: Building2,
                 keywords: `${agency.name} ${agency.city} agence`,
-                run: () => router.get('/dashboard', { company: ctx.filters.company, agency: agency.slug }, { preserveScroll: true }),
+                run: () => router.get('/demo', { company: ctx.filters.company, agency: agency.slug }, { preserveScroll: true }),
             });
         }
     }

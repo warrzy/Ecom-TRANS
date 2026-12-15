@@ -1,6 +1,6 @@
 import { expect, test } from './fixtures';
 
-for (const path of ['/', '/dashboard', '/feuille-de-route']) {
+for (const path of ['/', '/demo', '/feuille-de-route']) {
     test(`pas de débordement horizontal sur ${path}`, async ({ page }) => {
         await page.goto(path);
         await page.waitForLoadState('networkidle');
@@ -10,7 +10,7 @@ for (const path of ['/', '/dashboard', '/feuille-de-route']) {
 }
 
 test('navigation mobile ou barre latérale selon la largeur', async ({ page }) => {
-    await page.goto('/dashboard');
+    await page.goto('/demo');
     const width = page.viewportSize()?.width ?? 0;
     if (width >= 1024) {
         await expect(page.getByTestId('sidebar')).toBeVisible();

@@ -4,7 +4,7 @@ Plateforme SaaS de gestion des compagnies de transport routier de voyageurs, de 
 
 [![CI](https://github.com/warrzy/Ecom-TRANS/actions/workflows/ci.yml/badge.svg)](https://github.com/warrzy/Ecom-TRANS/actions/workflows/ci.yml)
 
-> Statut : **LOOP 00 validée**, LOOP 01 (authentification et sécurité) en cours.
+> Statut : **LOOP 00 validée**, **LOOP 01 validée** (authentification et sécurité). Prochaine étape : LOOP 02.
 
 ## Démarrage rapide
 
@@ -32,12 +32,26 @@ make dev        # http://127.0.0.1:8000
 
 ## Pages disponibles
 
-| URL                 | Description                                                                         |
-| ------------------- | ----------------------------------------------------------------------------------- |
-| `/`                 | Présentation publique                                                               |
-| `/dashboard`        | Dashboard de démonstration (si `ECOMTRANS_DEMO_ENABLED=true`, jamais en production) |
-| `/feuille-de-route` | Avancement des 30 loops et des modules                                              |
-| `/api/v1/health`    | Santé de l'API (base, Redis)                                                        |
+| URL                                                                 | Description                                                                         |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `/`                                                                 | Présentation publique                                                               |
+| `/demo`                                                             | Dashboard de démonstration (si `ECOMTRANS_DEMO_ENABLED=true`, jamais en production) |
+| `/connexion`, `/inscription`, `/inscription/compagnie`              | Connexion et inscriptions                                                           |
+| `/espace`, `/compte/profil`, `/compte/securite`, `/compte/sessions` | Espace privé (authentification requise)                                             |
+| `/feuille-de-route`                                                 | Avancement des 30 loops et des modules                                              |
+| `/api/v1/health`                                                    | Santé de l'API (base, Redis)                                                        |
+
+## Comptes et validation des compagnies
+
+Une compagnie s'inscrit via `/inscription/compagnie` ; la demande est validée par ECOM TOUCH :
+
+```bash
+php artisan identity:company-applications                 # liste des demandes en attente
+php artisan identity:company-applications --approve=12    # valide (crée la compagnie)
+php artisan identity:company-applications --reject=12 --reason="Agrément manquant"
+```
+
+Canal SMS de développement : `IDENTITY_OTP_DRIVER=file` (codes dans `storage/framework/otp-outbox`) ou `mail` (aperçu dans Mailpit). En production, aucun SMS n'est envoyé tant qu'aucun fournisseur n'est branché.
 
 ## Commandes
 

@@ -20,7 +20,7 @@ const companyOptions = computed(() => props.context.companies.map((c) => ({ valu
 const agencyOptions = computed(() => props.context.agencies.map((a) => ({ value: a.slug, label: `${a.name} — ${a.city}` })));
 
 function visit(query: Record<string, string>): void {
-    router.get('/dashboard', query, { preserveScroll: true, replace: true });
+    router.get('/demo', query, { preserveScroll: true, replace: true });
 }
 </script>
 

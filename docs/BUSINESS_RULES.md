@@ -15,6 +15,15 @@ Règles **en vigueur** (implémentées et testées) puis règles **validées pou
 | BR-007 | Les données de démonstration sont toujours signalées comme telles et indisponibles en production. | `config/ecomtrans.php`, `EnsureDemoModeEnabled` — `DemoDashboardTest` |
 | BR-008 | Le taux de remplissage = places vendues / places offertes.                                        | `DemoDataset::kpis()`                                                 |
 
+| BR-009 | Connexion par e-mail ou téléphone ; numéros stockés en E.164 pour BF, ML, NE, BJ, TG, CI, SN, FR. | `PhoneNumbers` — `PhoneNumbersTest`, `LoginTest` |
+| BR-010 | Seul un compte « actif » peut se connecter ; « en attente », « suspendu » et « désactivé » sont refusés. | `UserStatus`, `AttemptLogin` — `LoginTest` |
+| BR-011 | Un voyageur s'inscrit librement ; une compagnie passe par une demande validée par ECOM TOUCH. | `RegisterTraveler`, `SubmitCompanyApplication`, `ReviewCompanyApplication` — `RegistrationTest` |
+| BR-012 | Personne ne peut s'attribuer un rôle ou un type de compte privilégié. | `RegisterTravelerRequest` — `RegistrationTest` |
+| BR-013 | Seuls le propriétaire et le directeur d'une compagnie invitent ; le rôle propriétaire n'est jamais attribué par invitation. | `InviteEmployee` — `InvitationTest` |
+| BR-014 | Une invitation expire (7 jours), peut être révoquée et ne sert qu'une fois. | `CompanyInvitation::state()` — `InvitationTest` |
+| BR-015 | La double authentification est obligatoire pour les responsables de compagnie et l'administration. | `RequireTwoFactorEnrollment` — `RegistrationTest`, `AccountTest` |
+| BR-016 | Un changement de mot de passe déconnecte les autres appareils ; une réinitialisation les déconnecte tous. | `UpdatePassword`, `ResetPassword` — `AccountTest`, `PasswordResetTest` |
+
 ## Validées pour la suite (à implémenter)
 
 - Un siège est vendu au plus une fois par voyage et par tronçon (LOOP 10).

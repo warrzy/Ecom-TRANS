@@ -8,7 +8,7 @@
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="manifest" href="/manifest.webmanifest">
         {{-- Applique le thème avant le premier rendu pour éviter le flash --}}
-        <script>
+        <script nonce="{{ Vite::cspNonce() }}">
             (function () {
                 try {
                     var t = localStorage.getItem('ecomtrans-color-scheme');

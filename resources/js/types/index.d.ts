@@ -1,4 +1,7 @@
 import type { PageProps as InertiaPageProps } from '@inertiajs/core';
+import type { AuthUser } from './auth';
+
+export type { AuthUser, PhoneCountry } from './auth';
 
 export interface AppShared {
     name: string;
@@ -10,7 +13,8 @@ export interface AppShared {
 
 export interface SharedProps extends InertiaPageProps {
     app: AppShared;
-    flash: { success: string | null; error: string | null };
+    auth: { user: AuthUser | null };
+    flash: { success: string | null; error: string | null; status: string | null; warning: string | null };
 }
 
 export interface Country {

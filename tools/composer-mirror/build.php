@@ -19,6 +19,9 @@ $out = rtrim($argv[2], '/');
 
 $map = [
     'monolog/monolog' => 'Seldaek/monolog',
+    'pragmarx/google2fa' => 'antonioribeiro/google2fa',
+    'bacon/bacon-qr-code' => 'Bacon/BaconQrCode',
+    'dasprid/enum' => 'DASPRiD/Enum',
     'iamcal/sql-parser' => 'iamcal/SQLParser',
     'nesbot/carbon' => 'briannesbitt/Carbon',
     'carbonphp/carbon-doctrine-types' => 'CarbonPHP/carbon-doctrine-types',

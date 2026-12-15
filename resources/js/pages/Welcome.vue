@@ -55,8 +55,15 @@ const pillars = [
                         Feuille de route
                     </Link>
                     <div class="text-slate-200 [&_button:hover]:bg-white/10 [&_button:hover]:text-white"><ThemeMenu /></div>
+                    <Link
+                        :href="page.props.auth.user ? '/espace' : '/connexion'"
+                        class="rounded-lg px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                        data-testid="header-login"
+                    >
+                        {{ page.props.auth.user ? 'Mon espace' : 'Se connecter' }}
+                    </Link>
                     <Button v-if="page.props.app.demo" as-child size="sm" class="ml-1">
-                        <Link href="/dashboard" data-testid="cta-dashboard-header">
+                        <Link href="/demo" data-testid="cta-dashboard-header">
                             <LayoutDashboard aria-hidden="true" />
                             <span class="hidden sm:inline">Dashboard démo</span>
                             <span class="sm:hidden">Démo</span>
@@ -79,7 +86,7 @@ const pillars = [
                     </p>
                     <div class="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
                         <Button v-if="page.props.app.demo" as-child size="lg" variant="highlight">
-                            <Link href="/dashboard" data-testid="cta-dashboard">
+                            <Link href="/demo" data-testid="cta-dashboard">
                                 Explorer le dashboard de démonstration
                                 <ArrowRight aria-hidden="true" />
                             </Link>

@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 
 test('la barre latérale se replie et garde son état', async ({ page }) => {
-    await page.goto('/dashboard');
+    await page.goto('/demo');
     const sidebar = page.getByTestId('sidebar');
     await expect(sidebar).toHaveAttribute('data-collapsed', 'false');
     await page.getByTestId('sidebar-toggle').click();
@@ -11,7 +11,7 @@ test('la barre latérale se replie et garde son état', async ({ page }) => {
 });
 
 test('le mode sombre s’active et persiste', async ({ page }) => {
-    await page.goto('/dashboard');
+    await page.goto('/demo');
     await page.getByTestId('theme-menu').click();
     await page.getByTestId('theme-dark').click();
     await expect(page.locator('html')).toHaveClass(/dark/);
@@ -23,7 +23,7 @@ test('le mode sombre s’active et persiste', async ({ page }) => {
 });
 
 test('la recherche globale (Ctrl K) navigue vers une page', async ({ page }) => {
-    await page.goto('/dashboard');
+    await page.goto('/demo');
     await page.keyboard.press('Control+k');
     const palette = page.getByTestId('command-palette');
     await expect(palette).toBeVisible();
@@ -35,7 +35,7 @@ test('la recherche globale (Ctrl K) navigue vers une page', async ({ page }) => 
 });
 
 test('le centre de notifications marque tout comme lu après confirmation', async ({ page }) => {
-    await page.goto('/dashboard');
+    await page.goto('/demo');
     await expect(page.getByTestId('notifications-count')).toHaveText('3');
     await page.getByTestId('notifications-trigger').click();
     await expect(page.getByTestId('notifications-panel')).toBeVisible();

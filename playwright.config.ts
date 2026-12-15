@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { E2E_ENV } from './tests/e2e/env';
 
 const port = Number(process.env.E2E_PORT ?? 8010);
 const baseURL = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${port}`;
@@ -9,6 +10,7 @@ const baseURL = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${port}`;
  */
 export default defineConfig({
     testDir: 'tests/e2e',
+    globalSetup: './tests/e2e/global-setup.ts',
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 1 : 0,
@@ -26,16 +28,18 @@ export default defineConfig({
         {
             name: 'tablet',
             use: { ...devices['Desktop Chrome'], viewport: { width: 834, height: 1112 }, hasTouch: true },
-            testMatch: /responsive\.spec\.ts/,
+            testMatch: /responsive.*\.spec\.ts/,
         },
-        { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: /responsive\.spec\.ts/ },
+        { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: /responsive.*\.spec\.ts/ },
     ],
     webServer: process.env.E2E_BASE_URL
         ? undefined
         : {
-              command: `php artisan serve --host=127.0.0.1 --port=${port}`,
+              // --no-reload : transmet l'environnement E2E (base, cache, OTP) au serveur.
+              command: `php artisan serve --no-reload --host=127.0.0.1 --port=${port}`,
+              env: { ...(process.env as Record<string, string>), ...E2E_ENV },
               url: `${baseURL}/up`,
-              reuseExistingServer: !process.env.CI,
+              reuseExistingServer: false,
               timeout: 60_000,
           },
 });

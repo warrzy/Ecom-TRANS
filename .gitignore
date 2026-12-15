@@ -32,3 +32,4 @@ Thumbs.db
 /blob-report
 /storage/framework/cache/phpstan
 /coverage
+/storage/framework/otp-outbox

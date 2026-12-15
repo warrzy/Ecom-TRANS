@@ -1,7 +1,12 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Modules\Core\Http\Middleware\ContentSecurityPolicy;
 use App\Modules\Core\Http\Middleware\SecurityHeaders;
+use App\Modules\Identity\Http\Middleware\EnsureAccountIsActive;
+use App\Modules\Identity\Http\Middleware\EnsureAccountType;
+use App\Modules\Identity\Http\Middleware\RequireTwoFactorEnrollment;
+use App\Modules\Identity\Http\Middleware\TrackUserSession;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -19,11 +24,26 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SecurityHeaders::class);
 
         $middleware->web(append: [
+            ContentSecurityPolicy::class,
+            TrackUserSession::class,
+            EnsureAccountIsActive::class,
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
         ]);
+
+        $middleware->alias([
+            'two-factor.enrolled' => RequireTwoFactorEnrollment::class,
+            'account.type' => EnsureAccountType::class,
+            'account.active' => EnsureAccountIsActive::class,
+        ]);
+
+        $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectUsersTo(fn () => route('space'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Jamais de secret réaffiché ni conservé en session après une erreur de validation.
+        $exceptions->dontFlash(['password', 'password_confirmation', 'current_password', 'code', 'recovery_code', 'token']);
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api', 'api/*') || $request->expectsJson(),
         );

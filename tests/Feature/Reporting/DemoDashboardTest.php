@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('renders the demonstration dashboard flagged as demo data', function () {
-    $this->get('/dashboard')
+    $this->get('/demo')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('dashboard/Index')
@@ -29,7 +29,7 @@ it('renders the demonstration dashboard flagged as demo data', function () {
 });
 
 it('filters by company and agency', function () {
-    $this->get('/dashboard?company=faso-liaisons&agency=bobo-sya')
+    $this->get('/demo?company=faso-liaisons&agency=bobo-sya')
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->where('demo.filters.company', 'faso-liaisons')
@@ -38,18 +38,18 @@ it('filters by company and agency', function () {
 });
 
 it('rejects an agency that does not belong to the company', function () {
-    $this->get('/dashboard?company=faso-liaisons&agency=banfora')
+    $this->get('/demo?company=faso-liaisons&agency=banfora')
         ->assertRedirect()
         ->assertSessionHasErrors(['agency' => 'Cette agence n\'appartient pas à la compagnie sélectionnée.']);
 });
 
 it('rejects an unknown company', function () {
-    $this->get('/dashboard?company=inconnue')->assertSessionHasErrors('company');
+    $this->get('/demo?company=inconnue')->assertSessionHasErrors('company');
 });
 
 it('does not exist when demo mode is disabled', function () {
     config(['ecomtrans.demo.enabled' => false]);
 
-    $this->get('/dashboard')->assertNotFound();
+    $this->get('/demo')->assertNotFound();
     $this->get('/')->assertInertia(fn (Assert $page) => $page->where('app.demo', false));
 });

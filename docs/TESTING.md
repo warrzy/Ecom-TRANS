@@ -14,6 +14,10 @@
 
 Jobs `backend`, `frontend`, `e2e` et `docker` sur chaque PR et sur `main`. Le job `docker` construit les images (dev et production), démarre la pile, attend les healthchecks, migre les bases applicative et de test, vérifie la santé via Nginx, Horizon et le scheduler, affiche les journaux en cas d'échec et arrête proprement les conteneurs.
 
+## Environnement E2E isolé
+
+`tests/e2e/global-setup.ts` réinitialise la base `ecomtrans_e2e` avec `E2eSeeder` (comptes `*@e2e.test`, mot de passe `E2e-Passw0rd-2026`, secret TOTP fixe), vide le cache dédié et la boîte d'envoi OTP. Le serveur est lancé avec `php artisan serve --no-reload` pour recevoir l'environnement de `tests/e2e/env.ts` (base, préfixes de cache, pilote OTP `file`). Les codes SMS sont lus dans `storage/framework/otp-outbox`.
+
 ## Garde-fous E2E
 
 `tests/e2e/fixtures.ts` fait échouer tout test qui produit une erreur console, une exception de page ou une réponse HTTP ≥ 400 de l'application.

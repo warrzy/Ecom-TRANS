@@ -2,7 +2,7 @@ import { expect, test } from './fixtures';
 
 test.describe('dashboard de démonstration', () => {
     test.beforeEach(async ({ page }) => {
-        await page.goto('/dashboard');
+        await page.goto('/demo');
     });
 
     test('affiche les indicateurs et charge les graphiques différés', async ({ page }) => {

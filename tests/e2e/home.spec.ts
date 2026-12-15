@@ -8,7 +8,7 @@ test('la page d’accueil présente le produit et mène au dashboard de démonst
     await expect(page.getByTestId('countries')).toContainText("Côte d'Ivoire");
 
     await page.getByTestId('cta-dashboard').click();
-    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page).toHaveURL(/\/demo$/);
     await expect(page.getByTestId('demo-banner')).toContainText('Données de démonstration');
 });
 

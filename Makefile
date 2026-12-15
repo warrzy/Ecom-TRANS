@@ -20,6 +20,7 @@ setup: ## Installe les dépendances, crée .env, la clé, migre et compile les a
 	@grep -q '^APP_KEY=base64' .env || $(PHP) artisan key:generate
 	$(NPM) ci --no-audit --no-fund
 	$(PHP) artisan migrate --force
+	$(PHP) artisan storage:link --force
 	$(NPM) run build:only
 
 doctor: ## Vérifie l'environnement (outils, extensions, services, réseau)
