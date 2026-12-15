@@ -24,6 +24,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $accepted_at
  * @property int|null $accepted_user_id
  * @property Carbon|null $revoked_at
+ * @property Carbon|null $created_at
  * @property-read Company $company
  */
 class CompanyInvitation extends Model
