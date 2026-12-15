@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Modules\Companies\Http\Middleware\EnsureActiveCompany;
+use App\Modules\Companies\Http\Middleware\EnsurePlatformAccess;
 use App\Modules\Companies\Http\Middleware\ResolveActiveCompany;
 use App\Modules\Core\Http\Middleware\ContentSecurityPolicy;
 use App\Modules\Core\Http\Middleware\SecurityHeaders;
@@ -39,6 +40,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'account.type' => EnsureAccountType::class,
             'account.active' => EnsureAccountIsActive::class,
             'company' => EnsureActiveCompany::class,
+            'platform' => EnsurePlatformAccess::class,
         ]);
 
         $middleware->redirectGuestsTo(fn () => route('login'));
