@@ -33,6 +33,8 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="ECOMTRANS_DEMO_ENABLED" value="true"/>
+        <env name="IDENTITY_OTP_DRIVER" value="array"/>
+        <env name="IDENTITY_PASSWORD_CHECK_COMPROMISED" value="false"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>

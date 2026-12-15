@@ -1,18 +1,24 @@
-import { isActive, visibleNavigation } from '@/lib/navigation';
 import { fillRate } from '@/lib/departures';
+import { isActive, visibleNavigation } from '@/lib/navigation';
 import { describe, expect, it } from 'vitest';
+
+const hrefs = (demo: boolean, auth: boolean) => visibleNavigation(demo, auth).flatMap((g) => g.items.map((i) => i.href));
 
 describe('navigation', () => {
     it('hides demo-only entries when demo mode is off', () => {
-        const hrefs = (demo: boolean) => visibleNavigation(demo).flatMap((g) => g.items.map((i) => i.href));
-        expect(hrefs(true)).toContain('/dashboard');
-        expect(hrefs(false)).not.toContain('/dashboard');
-        expect(hrefs(false)).toEqual(['/', '/feuille-de-route']);
+        expect(hrefs(true, false)).toContain('/demo');
+        expect(hrefs(false, false)).not.toContain('/demo');
+        expect(hrefs(false, false)).toEqual(['/', '/feuille-de-route']);
+    });
+
+    it('shows the private space only to authenticated users', () => {
+        expect(hrefs(false, false)).not.toContain('/espace');
+        expect(hrefs(false, true)).toEqual(['/espace', '/compte/profil', '/compte/securite', '/compte/sessions', '/', '/feuille-de-route']);
     });
 
     it('detects the active entry, ignoring the query string', () => {
-        expect(isActive('/dashboard', '/dashboard?agency=banfora')).toBe(true);
-        expect(isActive('/', '/dashboard')).toBe(false);
+        expect(isActive('/demo', '/demo?agency=banfora')).toBe(true);
+        expect(isActive('/', '/demo')).toBe(false);
         expect(isActive('/', '/')).toBe(true);
     });
 
