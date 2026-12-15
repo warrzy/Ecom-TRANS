@@ -79,7 +79,7 @@ function copyCodes(): void {
                     </div>
                 </CardHeader>
                 <CardContent class="flex flex-col gap-5">
-                    <Alert v-if="recoveryCodes?.length" tone="warning" data-testid="recovery-codes">
+                    <Alert v-if="recoveryCodes?.length" tone="warning" data-sensitive data-testid="recovery-codes">
                         <p class="font-medium">Conservez ces codes de récupération en lieu sûr.</p>
                         <p class="mt-1 text-xs">
                             Ils permettent de vous connecter sans votre téléphone. Chacun ne fonctionne qu'une fois et ils ne seront plus affichés.
@@ -100,13 +100,17 @@ function copyCodes(): void {
                                 :src="twoFactor.qr_image"
                                 alt="QR code de configuration de la double authentification"
                                 class="size-48 rounded-lg bg-white p-3"
+                                data-sensitive
                                 data-testid="two-factor-qr"
                             />
                             <div class="text-sm">
                                 <p class="text-muted-foreground">Ou saisissez cette clé manuellement :</p>
-                                <code class="mt-1 block rounded bg-muted px-2 py-1 font-mono text-xs break-all" data-testid="two-factor-secret">{{
-                                    twoFactor.secret
-                                }}</code>
+                                <code
+                                    class="mt-1 block rounded bg-muted px-2 py-1 font-mono text-xs break-all"
+                                    data-sensitive
+                                    data-testid="two-factor-secret"
+                                    >{{ twoFactor.secret }}</code
+                                >
                             </div>
                         </div>
                         <form

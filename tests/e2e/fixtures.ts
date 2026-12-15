@@ -7,6 +7,14 @@ import { test as base, expect } from '@playwright/test';
 export const test = base.extend<{ guard: void }>({
     guard: [
         async ({ page, baseURL }, use) => {
+            // Les QR codes 2FA, secrets et codes de récupération sont floutés dans
+            // toute capture automatique (échecs, rapports CI). Le texte reste lisible
+            // par les tests eux-mêmes (innerText n'est pas affecté par le flou).
+            await page.addInitScript(() => {
+                const style = document.createElement('style');
+                style.textContent = '[data-sensitive]{filter:blur(10px)!important}';
+                document.addEventListener('DOMContentLoaded', () => document.head.appendChild(style));
+            });
             const problems: string[] = [];
             page.on('console', (msg) => {
                 if (msg.type() === 'error') problems.push(`console: ${msg.text()}`);
