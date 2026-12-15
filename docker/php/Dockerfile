@@ -13,6 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get purge -y --auto-remove && rm -rf /var/lib/apt/lists/* /tmp/pear
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+ENV COMPOSER_HOME=/tmp/composer
 COPY docker/php/php.ini /usr/local/etc/php/conf.d/zz-ecomtrans.ini
 
 RUN groupmod -o -g ${GID} www-data && usermod -o -u ${UID} -g www-data www-data
