@@ -1,0 +1,11 @@
+{
+    "name": "ECOM TRANS",
+    "short_name": "ECOM TRANS",
+    "description": "Gestion des compagnies de transport routier de voyageurs, colis et marchandises.",
+    "lang": "fr",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#F8FAFC",
+    "theme_color": "#0F172A",
+    "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
