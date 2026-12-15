@@ -2,6 +2,23 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · versionnage sémantique à partir de la première mise en production.
 
+## [Non publié] — LOOP 01
+
+### Ajouté
+
+- Module Identity : connexion par e-mail ou téléphone (libphonenumber, E.164), « se souvenir de moi », déconnexion, anti-énumération, limitation des tentatives, pot de miel.
+- Inscription voyageur, demande d'inscription de compagnie et validation (`identity:company-applications`), invitations d'employés (e-mail ou SMS) avec expiration, révocation et activation au premier accès.
+- Mot de passe oublié par lien e-mail ou code SMS, vérification e-mail et téléphone, changement de mot de passe.
+- Double authentification TOTP (QR code, codes de récupération à usage unique, obligation configurable).
+- Sessions par appareil : liste, révocation, déconnexion des autres appareils, révocation générale, expiration après inactivité ; historique de sécurité.
+- Profil : photo, identité, contact, pays, ville, langue, fuseau, préférences de notification et d'affichage.
+- Content-Security-Policy à nonce, journal de sécurité assaini, abstraction OTP (SMS/WhatsApp).
+- 16 pages (connexion, inscriptions, invitation, mot de passe, vérifications, 2FA, compte suspendu, espace, profil, sécurité, sessions).
+
+### Modifié
+
+- Dashboard de démonstration déplacé vers `/demo`.
+
 ## LOOP 00 — validée le 15/12/2026
 
 ### Ajouté

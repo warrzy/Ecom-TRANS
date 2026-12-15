@@ -14,7 +14,7 @@ Partenaires ─REST /api/v1─▶ Laravel (api)        └──▶ Redis (cache
 
 33 dossiers : Core, Identity, Tenancy, Subscriptions, Companies, Agencies, Stations, Fleet, Drivers, HumanResources, Routes, Scheduling, Trips, SeatMaps, Reservations, Ticketing, Boarding, Payments, CashManagement, Accounting, Parcels, Luggage, Maintenance, Fuel, Tracking, Customers, Loyalty, Marketing, Notifications, Marketplace, Reporting, Audit, Integrations.
 
-Chaque dossier contient un `README.md` (périmètre, loop). **Actifs en LOOP 00** : Core, Tenancy, Companies, Reporting. Les autres sont planifiés, sans code.
+Chaque dossier contient un `README.md` (périmètre, loop). **Actifs** : Core, Tenancy, Companies, Reporting (LOOP 00), Identity (LOOP 01). Les autres sont planifiés, sans code.
 
 ### Découverte
 
@@ -61,3 +61,17 @@ app/Modules/Ticketing/
 ## Données de démonstration
 
 `Reporting\Demo\DemoDataset` génère des données déterministes (même compagnie + agence + jour ⇒ mêmes chiffres) ; KPI, graphiques et tableaux dérivent des mêmes départs. Route `/dashboard` protégée par `EnsureDemoModeEnabled` (404 si désactivé ; toujours désactivé en production). Remplacé par des données réelles en LOOP 25.
+
+## Espaces et contrôle d'accès (LOOP 01)
+
+| Espace                                | Chemins                                                                                                                       | Protection                                                                                      |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Public                                | `/`, `/feuille-de-route`                                                                                                      | aucune                                                                                          |
+| Démonstration                         | `/demo`                                                                                                                       | `EnsureDemoModeEnabled` (404 hors mode démo, jamais en production) ; aucune donnée privée       |
+| Invités                               | `/connexion`, `/inscription`, `/inscription/compagnie`, `/mot-de-passe/*`, `/double-authentification`, `/invitations/{jeton}` | `guest` + limitation de débit                                                                   |
+| Privé                                 | `/espace`, `/compte/profil`, `/compte/securite`, `/compte/sessions`                                                           | `auth`, compte actif, session suivie, 2FA obligatoire selon le type de compte                   |
+| Voyageur / compagnie / administration | à venir (LOOP 22, 04, 03)                                                                                                     | `account.type:traveler`, `account.type:company_manager,employee`, `account.type:platform_admin` |
+
+Pipeline `web` : `PreventRequestForgery` (CSRF + origine) → `ContentSecurityPolicy` (nonce) → `TrackUserSession` (révocation, inactivité) → `EnsureAccountIsActive` → `HandleInertiaRequests`.
+
+Le modèle d'authentification est `App\Modules\Identity\Models\User` (`config/auth.php`).
