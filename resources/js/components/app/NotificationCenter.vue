@@ -29,13 +29,13 @@ function confirmMarkAll(): void {
                 variant="ghost"
                 size="icon"
                 class="relative"
-                :aria-label="`Notifications (${unread} non lue${unread > 1 ? 's' : ''})`"
+                :aria-label="unread > 0 ? `${unread} notification${unread > 1 ? 's' : ''} non lue${unread > 1 ? 's' : ''}` : 'Notifications'"
                 data-testid="notifications-trigger"
             >
                 <Bell aria-hidden="true" />
                 <span
                     v-if="unread > 0"
-                    class="absolute top-1.5 right-1.5 flex size-4 items-center justify-center rounded-full bg-highlight text-[10px] font-bold text-white"
+                    class="absolute top-1.5 right-1.5 flex size-4 items-center justify-center rounded-full bg-highlight text-[10px] font-bold text-highlight-foreground"
                     data-testid="notifications-count"
                 >
                     {{ unread }}

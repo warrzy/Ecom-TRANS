@@ -41,7 +41,7 @@ const tones = {
                 :class="
                     cn(
                         'inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 font-medium',
-                        delta >= 0 ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive',
+                        delta >= 0 ? 'bg-success/10 text-emerald-800 dark:text-success' : 'bg-destructive/10 text-red-800 dark:text-destructive',
                     )
                 "
             >

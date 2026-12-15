@@ -18,7 +18,7 @@ const error = computed(() => page.props.flash.error);
     <Head :title="title" />
     <div class="grid min-h-dvh lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <aside class="relative hidden flex-col justify-between overflow-hidden bg-night p-10 text-white lg:flex">
-            <Link href="/" aria-label="ECOM TRANS — accueil"><AppLogo inverted /></Link>
+            <Link href="/"><AppLogo inverted /><span class="sr-only"> — accueil</span></Link>
             <div>
                 <p class="text-3xl leading-tight font-bold tracking-tight text-balance">Vos lignes, vos guichets, vos voyageurs — au même endroit.</p>
                 <p class="mt-3 max-w-md text-sm text-slate-300">
@@ -34,7 +34,7 @@ const error = computed(() => page.props.flash.error);
 
         <main class="flex flex-col">
             <div class="flex items-center justify-between px-4 py-4 sm:px-8">
-                <Link href="/" class="lg:invisible" aria-label="ECOM TRANS — accueil"><AppLogo /></Link>
+                <Link href="/" class="lg:invisible"><AppLogo /><span class="sr-only"> — accueil</span></Link>
                 <ThemeMenu />
             </div>
             <div class="flex flex-1 items-start justify-center px-4 pt-4 pb-12 sm:items-center sm:px-8">

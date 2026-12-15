@@ -20,7 +20,7 @@ const item = 'flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-2
     <DropdownMenuRoot>
         <DropdownMenuTrigger
             class="flex items-center gap-2 rounded-full p-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            :aria-label="`Menu du compte de ${user.full_name}`"
+            :aria-label="`${user.initials} — menu du compte de ${user.full_name}`"
             data-testid="user-menu"
         >
             <img v-if="user.avatar_url" :src="user.avatar_url" alt="" class="size-8 rounded-full object-cover" />
