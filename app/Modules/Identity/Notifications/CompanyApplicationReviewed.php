@@ -6,32 +6,41 @@ namespace App\Modules\Identity\Notifications;
 
 use App\Modules\Identity\Enums\ApplicationStatus;
 use App\Modules\Identity\Models\CompanyApplication;
+use App\Modules\Notifications\Mail\TransproMailNotification;
 use Illuminate\Notifications\Messages\MailMessage;
-use Illuminate\Notifications\Notification;
 
-final class CompanyApplicationReviewed extends Notification
+/** Validation ou refus d'une compagnie par ECOM TOUCH. */
+final class CompanyApplicationReviewed extends TransproMailNotification
 {
     public function __construct(private readonly CompanyApplication $application) {}
 
-    /**
-     * @return list<string>
-     */
-    public function via(object $notifiable): array
+    public function template(): string
     {
-        return ['mail'];
+        return $this->application->status === ApplicationStatus::Approved ? 'company.approved' : 'company.rejected';
     }
 
-    public function toMail(object $notifiable): MailMessage
+    public function dedupeKey(object $notifiable): string
     {
-        $mail = (new MailMessage)->greeting('Bonjour,')->salutation('L\'équipe ECOM TOUCH');
+        return 'company-application-reviewed:'.$this->application->id;
+    }
+
+    public function companyId(): ?int
+    {
+        return $this->application->company_id;
+    }
+
+    protected function message(object $notifiable): MailMessage
+    {
+        $mail = (new MailMessage)->greeting('Bonjour,');
 
         if ($this->application->status === ApplicationStatus::Approved) {
             return $mail->subject('Votre compagnie est activée — TRANSPRO')
-                ->line("La compagnie « {$this->application->company_name} » est validée. Vous pouvez désormais vous connecter.")
-                ->action('Se connecter', route('login'));
+                ->line("La compagnie « {$this->application->company_name} » est validée. Vous pouvez désormais vous connecter et inviter votre équipe.")
+                ->action('Se connecter', route('login'))
+                ->line('Pour votre sécurité, la double authentification vous sera demandée à la première connexion.');
         }
 
-        return $mail->subject('Votre demande d\'inscription — TRANSPRO')
+        return $mail->subject("Votre demande d'inscription — TRANSPRO")
             ->line("Nous ne pouvons pas donner suite à la demande de « {$this->application->company_name} ».")
             ->line('Motif : '.($this->application->rejection_reason ?? 'non précisé'));
     }

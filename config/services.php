@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    // E-mailing marketing (distinct des e-mails transactionnels SMTP). Aucune clé = désactivé.
+    'mailerlite' => [
+        'key' => env('MAILERLITE_API_KEY'),
+        'group' => env('MAILERLITE_GROUP_ID'),
+        'endpoint' => env('MAILERLITE_ENDPOINT', 'https://connect.mailerlite.com/api'),
+    ],
+
 ];

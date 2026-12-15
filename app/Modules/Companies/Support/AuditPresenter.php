@@ -27,6 +27,10 @@ final class AuditPresenter
         'support_access.granted' => 'Accès support accordé',
         'support_access.revoked' => 'Accès support retiré',
         'support_access.expired' => 'Accès support expiré',
+        'platform.mail_settings_updated' => 'Configuration e-mail modifiée',
+        'platform.mail_settings_reset' => 'Configuration e-mail rétablie',
+        'platform.mail_test_sent' => 'E-mail de test envoyé',
+        'platform.mail_test_failed' => 'Échec de l’e-mail de test',
     ];
 
     /**

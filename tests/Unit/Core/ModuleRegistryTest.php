@@ -7,7 +7,7 @@ use App\Modules\Core\Support\ModuleRegistry;
 it('discovers active modules by their service provider', function () {
     $registry = new ModuleRegistry(app_path('Modules'));
 
-    expect($registry->active())->toBe(['Audit', 'Companies', 'Identity', 'Reporting', 'Tenancy'])
+    expect($registry->active())->toBe(['Audit', 'Companies', 'Identity', 'Notifications', 'Reporting', 'Tenancy'])
         ->and($registry->all())->toHaveCount(33)
         ->and($registry->planned())->toContain('Ticketing', 'Payments', 'Parcels')
         ->and($registry->planned())->not->toContain('Core', 'Tenancy', 'Identity', 'Audit');

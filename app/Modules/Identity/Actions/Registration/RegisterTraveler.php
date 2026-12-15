@@ -9,6 +9,7 @@ use App\Modules\Identity\Enums\AccountType;
 use App\Modules\Identity\Enums\SecurityEventType;
 use App\Modules\Identity\Enums\UserStatus;
 use App\Modules\Identity\Models\User;
+use App\Modules\Identity\Notifications\WelcomeNotification;
 use App\Modules\Identity\Support\SecurityLog;
 use Illuminate\Support\Facades\DB;
 
@@ -43,6 +44,9 @@ final class RegisterTraveler
 
         $this->log->record(SecurityEventType::AccountRegistered, $user, ['account_type' => AccountType::Traveler->value]);
         $user->sendEmailVerificationNotification();
+        if ($user->email !== null) {
+            $user->notify(new WelcomeNotification);
+        }
 
         if ($user->phone !== null) {
             $this->phoneCode->handleQuietly($user);
