@@ -105,7 +105,7 @@ function submit(): void {
             <input v-model="form.website" type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
             <div class="sm:col-span-2">
                 <Checkbox v-model="form.terms" name="terms"
-                    >J'accepte les conditions d'utilisation et la politique de confidentialité d'TRANSPRO.</Checkbox
+                    >J'accepte les conditions d'utilisation et la politique de confidentialité de TRANSPRO.</Checkbox
                 >
                 <p v-if="form.errors.terms" class="mt-1 text-xs font-medium text-destructive" role="alert">{{ form.errors.terms }}</p>
             </div>
